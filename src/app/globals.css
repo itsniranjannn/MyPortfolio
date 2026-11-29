@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #050505;
+  --bg-blood: #120707;
+  --bg-ink: #0b0b0d;
+  --bg-graphite: #16161a;
+  --bg-red: #e62429;
+
+  --text-ivory: #ececec;
+  --text-ash: #8b8b92;
+  --accent-red: #e62429;
+  --divider-ivory: rgba(236, 236, 236, 0.14);
+
+  --active-bg: #050505;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-void);
+  color: var(--text-ivory);
+  scroll-behavior: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--active-bg);
+  color: var(--text-ivory);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.font-display {
+  font-family: var(--font-anton), Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+}
+
+.font-comic {
+  font-family: var(--font-bangers), Impact, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.font-label {
+  font-family: var(--font-cinzel), Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 13px;
+}
+
+.font-body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.hairline-t {
+  border-top: 1px solid var(--divider-ivory);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--divider-ivory);
+}
+
+.hairline-all {
+  border: 1px solid var(--divider-ivory);
+}
+
+::selection {
+  background-color: var(--accent-red);
+  color: #050505;
+}
+
+@property --spotlight-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.spotlight-reveal {
+  clip-path: circle(var(--spotlight-r) at var(--spotlight-x, 50%) var(--spotlight-y, 40%));
+  transition: --spotlight-r 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
