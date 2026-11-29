@@ -113,68 +113,10 @@ export const PROJECT_ZONES: ZoneMeta[] = [
 ];
 
 export const PROJECTS: ProjectIssue[] = [
-  // 01. LIVE & FLAGSHIP
-  {
-    slug: "ghumfir",
-    issue: "#01",
-    title: "GHUMFIR",
-    zone: "live-flagship",
-    categoryLabel: "Flagship Web App",
-    year: "2026",
-    status: "LIVE",
-    coverSummary:
-      "Full-stack Nepal trip planner built around real road transit times, costs in NPR, and 7 custom algorithms.",
-    problem:
-      "Generic travel planners ignore Nepal's actual mountain road transit times, seasonal constraints, and realistic rupee budgets.",
-    role: "Creator & Full-Stack Engineer — built the itinerary engine, 7 custom planning algorithms, and React + MySQL platform.",
-    build:
-      "Implemented TSP, Knapsack, BM25 search, and a hybrid recommender from scratch in Node.js/Express and MySQL 8, paired with an interactive React 18 planner.",
-    outcome:
-      "Live in production, generating transparent day-by-day Nepal itineraries with cost breakdowns in Nepalese Rupees and clear decision explanations.",
-    stack: ["React 18", "Node.js", "Express", "MySQL 8", "TSP & Knapsack"],
-    liveUrl: "https://ghumfirr.vercel.app/",
-    githubUrl: "https://github.com/itsniranjannn/Ghumfir",
-    previewImage:
-      "https://raw.githubusercontent.com/itsniranjannn/Ghumfir/main/docs/screenshots/live-preview.png",
-    gallery: [
-      {
-        src: "https://raw.githubusercontent.com/itsniranjannn/Ghumfir/main/docs/screenshots/live-preview.png",
-        caption: "Live itinerary & Nepal budget planner interface",
-      },
-    ],
-  },
-  {
-    slug: "prachin-sampada",
-    issue: "#02",
-    title: "HAMRO PRACHIN SAMPADA",
-    zone: "live-flagship",
-    categoryLabel: "Flagship 3D Web App",
-    year: "2026",
-    status: "LIVE",
-    coverSummary:
-      "Interactive Nepal cultural heritage explorer featuring 116 heritage sites, 3D models, story maps, and live multiplayer hunts.",
-    problem:
-      "Nepal's architectural and cultural heritage lacks an engaging, interactive digital archive combining spatial context, 3D exploration, and guided discovery.",
-    role: "Creator & Full-Stack Developer — designed the 3D site explorer, yatra planner, and real-time multiplayer backend.",
-    build:
-      "Built with React + Vite, Socket.io for live multiplayer monument hunts, adaptive quizzes, a heritage passport, and MySQL 8.",
-    outcome:
-      "Live in production with 116 documented Nepalese heritage sites, interactive story maps, and 3D models per site.",
-    stack: ["React", "Vite", "Socket.io", "MySQL 8", "3D Models"],
-    liveUrl: "https://hamroprachinsampada.vercel.app/",
-    githubUrl: "https://github.com/itsniranjannn/Prachin-Sampada",
-    previewImage:
-      "https://raw.githubusercontent.com/itsniranjannn/Prachin-Sampada/main/docs/screenshots/live-preview.png",
-    gallery: [
-      {
-        src: "https://raw.githubusercontent.com/itsniranjannn/Prachin-Sampada/main/docs/screenshots/live-preview.png",
-        caption: "Interactive 3D heritage explorer & story map",
-      },
-    ],
-  },
+  // 01. LIVE & FLAGSHIP (Room Designer Studio on top)
   {
     slug: "room-designer",
-    issue: "#03",
+    issue: "#01",
     title: "ROOM DESIGNER STUDIO",
     zone: "live-flagship",
     categoryLabel: "Flagship 3D PWA",
@@ -205,6 +147,64 @@ export const PROJECTS: ProjectIssue[] = [
       {
         src: "https://raw.githubusercontent.com/itsniranjannn/RoomDesigner/main/docs/assets/images/flat-3d.jpg",
         caption: "Full flat 3D walkthrough",
+      },
+    ],
+  },
+  {
+    slug: "ghumfir",
+    issue: "#02",
+    title: "GHUMFIR",
+    zone: "live-flagship",
+    categoryLabel: "Flagship Web App",
+    year: "2026",
+    status: "LIVE",
+    coverSummary:
+      "Full-stack Nepal trip planner built around real road transit times, costs in NPR, and 7 custom algorithms.",
+    problem:
+      "Generic travel planners ignore Nepal's actual mountain road transit times, seasonal constraints, and realistic rupee budgets.",
+    role: "Creator & Full-Stack Engineer — built the itinerary engine, 7 custom planning algorithms, and React + MySQL platform.",
+    build:
+      "Implemented TSP, Knapsack, BM25 search, and a hybrid recommender from scratch in Node.js/Express and MySQL 8, paired with an interactive React 18 planner.",
+    outcome:
+      "Live in production, generating transparent day-by-day Nepal itineraries with cost breakdowns in Nepalese Rupees and clear decision explanations.",
+    stack: ["React 18", "Node.js", "Express", "MySQL 8", "TSP & Knapsack"],
+    liveUrl: "https://ghumfirr.vercel.app/",
+    githubUrl: "https://github.com/itsniranjannn/Ghumfir",
+    previewImage:
+      "https://raw.githubusercontent.com/itsniranjannn/Ghumfir/main/docs/screenshots/live-preview.png",
+    gallery: [
+      {
+        src: "https://raw.githubusercontent.com/itsniranjannn/Ghumfir/main/docs/screenshots/live-preview.png",
+        caption: "Live itinerary & Nepal budget planner interface",
+      },
+    ],
+  },
+  {
+    slug: "prachin-sampada",
+    issue: "#03",
+    title: "HAMRO PRACHIN SAMPADA",
+    zone: "live-flagship",
+    categoryLabel: "Flagship 3D Web App",
+    year: "2026",
+    status: "LIVE",
+    coverSummary:
+      "Interactive Nepal cultural heritage explorer featuring 116 heritage sites, 3D models, story maps, and live multiplayer hunts.",
+    problem:
+      "Nepal's architectural and cultural heritage lacks an engaging, interactive digital archive combining spatial context, 3D exploration, and guided discovery.",
+    role: "Creator & Full-Stack Developer — designed the 3D site explorer, yatra planner, and real-time multiplayer backend.",
+    build:
+      "Built with React + Vite, Socket.io for live multiplayer monument hunts, adaptive quizzes, a heritage passport, and MySQL 8.",
+    outcome:
+      "Live in production with 116 documented Nepalese heritage sites, interactive story maps, and 3D models per site.",
+    stack: ["React", "Vite", "Socket.io", "MySQL 8", "3D Models"],
+    liveUrl: "https://hamroprachinsampada.vercel.app/",
+    githubUrl: "https://github.com/itsniranjannn/Prachin-Sampada",
+    previewImage:
+      "https://raw.githubusercontent.com/itsniranjannn/Prachin-Sampada/main/docs/screenshots/live-preview.png",
+    gallery: [
+      {
+        src: "https://raw.githubusercontent.com/itsniranjannn/Prachin-Sampada/main/docs/screenshots/live-preview.png",
+        caption: "Interactive 3D heritage explorer & story map",
       },
     ],
   },
@@ -278,7 +278,6 @@ export const PROJECTS: ProjectIssue[] = [
     issue: "#06",
     title: "NEXUS STORE",
     zone: "live-flagship",
-    zones: ["live-flagship", "academic"],
     categoryLabel: "Live Commerce (6th Sem)",
     year: "2026",
     status: "LIVE",
@@ -587,28 +586,10 @@ export const PROJECTS: ProjectIssue[] = [
     ],
   },
 
-  // 05. ACADEMIC PROJECTS (Task Management first + Nexus Store + Movie + Library + Bellavita/GirlsCloset)
-  {
-    slug: "task-management",
-    issue: "#16",
-    title: "TASK MANAGEMENT SYSTEM",
-    zone: "academic",
-    categoryLabel: "PHP / MySQL System",
-    year: "2025",
-    status: "ACADEMIC",
-    coverSummary:
-      "Role-based task assignment, deadline tracking, and team workflow management system built with PHP and MySQL.",
-    problem:
-      "Academic teams needed a simple, structured tracker for assigning tasks, monitoring progress, and logging completion.",
-    role: "Developer — designed the relational task schema, status transitions, and dashboard views.",
-    build: "Built with PHP, MySQL, HTML, CSS, and JavaScript.",
-    outcome: "Clean academic workflow manager for tracking tasks end-to-end.",
-    stack: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
-    githubUrl: "https://github.com/itsniranjannn/taskmanagementsystem",
-  },
+  // 05. ACADEMIC PROJECTS (Movie Ticket Booking on top + Task Management + Library + Bellavita)
   {
     slug: "movie-ticket-booking",
-    issue: "#17",
+    issue: "#16",
     title: "MOVIE TICKET BOOKING",
     zone: "academic",
     categoryLabel: "PHP / MySQL System",
@@ -631,6 +612,31 @@ export const PROJECTS: ProjectIssue[] = [
       {
         src: "/projects/movie-booking.jpg",
         caption: "MK Theater & Movies booking storefront",
+      },
+    ],
+  },
+  {
+    slug: "task-management",
+    issue: "#17",
+    title: "TASK MANAGEMENT SYSTEM",
+    zone: "academic",
+    categoryLabel: "PHP / MySQL System",
+    year: "2025",
+    status: "ACADEMIC",
+    coverSummary:
+      "Role-based task assignment, deadline tracking, and team workflow management system built with PHP and MySQL.",
+    problem:
+      "Academic teams needed a simple, structured tracker for assigning tasks, monitoring progress, and logging completion.",
+    role: "Developer — designed the relational task schema, status transitions, and dashboard views.",
+    build: "Built with PHP, MySQL, HTML, CSS, and JavaScript.",
+    outcome: "Clean academic workflow manager for tracking tasks end-to-end.",
+    stack: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
+    githubUrl: "https://github.com/itsniranjannn/taskmanagementsystem",
+    previewImage: "/projects/task-management.png",
+    gallery: [
+      {
+        src: "/projects/task-management.png",
+        caption: "Task Tracker available & assigned tasks dashboard",
       },
     ],
   },

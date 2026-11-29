@@ -39,7 +39,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     label: "Origin",
   });
   const [bgColor, setBgColor] = useState<string>("#050505");
-  const [loaderDone, setLoaderDone] = useState<boolean>(true);
+  const [loaderDone, setLoaderDone] = useState<boolean>(false);
   const [isTransitioning, setIsTransitioning] = useState<boolean>(false);
   const [reducedMotion, setReducedMotion] = useState<boolean>(false);
   const lenisRef = useRef<Lenis | null>(null);
