@@ -126,16 +126,16 @@ export function FixedChrome() {
         </span>
       </div>
 
-      {/* Right-edge red web thread starting from midpoint of corner web (desktop only) */}
+      {/* Right-edge red web thread starting from midpoint of corner web aside Contact (desktop only) */}
       <div
-        className="fixed top-20 right-6 md:right-7 bottom-16 z-40 hidden md:block w-[2px] pointer-events-none"
+        className="fixed top-7 right-5 md:right-6 bottom-16 z-40 hidden md:block w-[2px] pointer-events-none"
         aria-hidden="true"
       >
         {/* Corner web centered at the exact starting point of the red thread */}
         <img
           src="/corner-web.png"
           alt=""
-          className="absolute -top-6 -left-[23px] w-12 max-w-none h-auto select-none opacity-85"
+          className="absolute -top-[22px] -left-[21px] w-11 max-w-none h-auto select-none opacity-85"
           style={{
             filter: isRedBg ? "brightness(0)" : "none",
           }}
