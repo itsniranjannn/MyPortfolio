@@ -66,7 +66,7 @@ export default function AboutPage() {
               <img
                 src="/signature.png"
                 alt="Niranjan Katwal signature"
-                className="absolute -bottom-6 -right-5 z-20 w-40 sm:w-48 h-auto select-none pointer-events-none"
+                className="absolute -bottom-10 -right-10 sm:-bottom-12 sm:-right-12 z-20 w-40 sm:w-48 h-auto select-none pointer-events-none"
                 style={{
                   filter: "drop-shadow(0 2px 6px rgba(5, 5, 5, 0.85))",
                 }}
