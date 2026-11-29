@@ -142,11 +142,13 @@ export function FixedChrome() {
         />
 
         <div
-          className="w-full origin-top relative"
+          className={`w-full origin-top relative transition-opacity duration-200 ${
+            scrollProgress > 0.01 ? "opacity-100" : "opacity-0"
+          }`}
           style={{
-            height: `${Math.max(12, scrollProgress * 100)}%`,
+            height: `${scrollProgress * 100}%`,
             backgroundColor: isRedBg ? "#050505" : "#E62429",
-            transition: "background-color 0.5s ease",
+            transition: "background-color 0.5s ease, opacity 0.2s ease",
           }}
         >
           <img
