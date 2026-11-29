@@ -144,7 +144,7 @@ export function FixedChrome() {
         <div
           className="w-full origin-top relative"
           style={{
-            height: `${Math.max(4, scrollProgress * 100)}%`,
+            height: `${Math.max(12, scrollProgress * 100)}%`,
             backgroundColor: isRedBg ? "#050505" : "#E62429",
             transition: "background-color 0.5s ease",
           }}
