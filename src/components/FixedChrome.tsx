@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { SITE } from "@/data/portfolio";
 import { CurtainLink } from "./CurtainLink";
 import { usePortfolio } from "./PortfolioContext";
@@ -19,7 +20,7 @@ function formatKathmanduTime(): string {
 }
 
 export function FixedChrome() {
-  const { activeSection, isRedBg } = usePortfolio();
+  const { activeSection, isRedBg, loaderDone, reducedMotion } = usePortfolio();
   const [ktmTime, setKtmTime] = useState<string>("");
   const [scrollProgress, setScrollProgress] = useState<number>(0);
 
@@ -131,11 +132,27 @@ export function FixedChrome() {
         className="fixed top-7 right-5 md:right-6 bottom-16 z-40 hidden md:block w-[2px] pointer-events-none"
         aria-hidden="true"
       >
-        {/* Corner web centered at the exact starting point of the red thread */}
-        <img
+        {/* Corner web thwips into top-right corner right as home page is revealed */}
+        <motion.img
           src="/corner-web.png"
           alt=""
-          className="absolute -top-[22px] -left-[21px] w-11 max-w-none h-auto select-none opacity-85"
+          initial={
+            reducedMotion
+              ? { opacity: 0.85, scale: 1, x: 0, y: 0, rotate: 0 }
+              : { opacity: 0, scale: 0.2, x: -90, y: 70, rotate: -25 }
+          }
+          animate={
+            loaderDone || reducedMotion
+              ? { opacity: 0.85, scale: 1, x: 0, y: 0, rotate: 0 }
+              : { opacity: 0, scale: 0.2, x: -90, y: 70, rotate: -25 }
+          }
+          transition={{
+            type: "spring",
+            stiffness: 280,
+            damping: 18,
+            mass: 0.7,
+          }}
+          className="absolute -top-[22px] -left-[21px] w-11 max-w-none h-auto select-none"
           style={{
             filter: isRedBg ? "brightness(0)" : "none",
           }}
