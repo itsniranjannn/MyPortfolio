@@ -37,9 +37,9 @@ export interface ProjectIssue {
 export const SITE = {
   name: "NIRANJAN KATWAL",
   shortName: "Niranjan Katwal",
-  email: "itsniranjannn@gmail.com",
+  email: "katwalniranjan7@gmail.com",
   github: "https://github.com/itsniranjannn",
-  resumeUrl: "/resume.txt",
+  resumeUrl: "/Niranjan_Katwal_CV.pdf",
   copyrightYear: "2026",
   nepaliGreeting: "काठमाडौँबाट निर्मित — Built from Kathmandu",
 };

@@ -147,17 +147,26 @@ export default function ContactPage() {
           </a>
           <a
             href={SITE.resumeUrl}
-            download="Niranjan_Katwal_Resume.txt"
+            download="Niranjan_Katwal_CV.pdf"
             className="hover:text-[#E62429] transition-colors"
           >
-            Resume
+            Resume / CV
           </a>
         </div>
       </div>
 
       <footer className="max-w-4xl mx-auto w-full pt-12 mt-12 hairline-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-label text-[12px] text-[#8B8B92]">
         <span>{SITE.nepaliGreeting}</span>
-        <span>© {SITE.copyrightYear} {SITE.shortName}</span>
+        <div className="flex items-center gap-3">
+          <span>
+            © {SITE.copyrightYear} {SITE.shortName}
+          </span>
+          <img
+            src="/signature.png"
+            alt="Niranjan Katwal signature"
+            className="h-7 w-auto opacity-90 select-none pointer-events-none"
+          />
+        </div>
       </footer>
     </main>
   );

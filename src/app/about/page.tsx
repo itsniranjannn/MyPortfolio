@@ -40,22 +40,33 @@ export default function AboutPage() {
             <div className="flex flex-wrap items-center gap-6">
               <a
                 href={SITE.resumeUrl}
-                download="Niranjan_Katwal_Resume.txt"
+                download="Niranjan_Katwal_CV.pdf"
                 className="inline-flex items-center justify-center rounded-full bg-[#ECECEC] text-[#050505] font-label text-[13px] px-7 py-3.5 hover:bg-[#E62429] hover:text-[#ECECEC] transition-colors"
               >
-                Download resume
+                Download CV
+              </a>
+              <a
+                href={`mailto:${SITE.email}`}
+                className="font-label text-[13px] text-[#ECECEC] hover:text-[#E62429] transition-colors hairline-b pb-1"
+              >
+                {SITE.email}
               </a>
               <CurtainLink
                 href="/contact"
-                className="font-label text-[13px] text-[#ECECEC] hover:text-[#E62429] transition-colors hairline-b pb-1"
+                className="font-label text-[13px] text-[#8B8B92] hover:text-[#ECECEC] transition-colors hairline-b pb-1"
               >
                 Send a message
               </CurtainLink>
             </div>
           </div>
 
-          <div className="flex justify-center md:justify-end">
+          <div className="flex flex-col items-center md:items-end">
             <MaskPortrait compact />
+            <img
+              src="/signature.png"
+              alt="Niranjan Katwal signature"
+              className="mt-4 w-36 sm:w-40 h-auto opacity-90 select-none pointer-events-none"
+            />
           </div>
         </div>
 

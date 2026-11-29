@@ -460,16 +460,26 @@ export default function HomePage() {
             </a>
             <a
               href={SITE.resumeUrl}
-              download="Niranjan_Katwal_Resume.txt"
+              download="Niranjan_Katwal_CV.pdf"
               className="hover:opacity-70 transition-opacity"
             >
-              Resume
+              Resume / CV
             </a>
           </div>
 
-          <span>
-            © {SITE.copyrightYear} {SITE.shortName}
-          </span>
+          <div className="flex items-center gap-3">
+            <span>
+              © {SITE.copyrightYear} {SITE.shortName}
+            </span>
+            <img
+              src="/signature.png"
+              alt="Niranjan Katwal signature"
+              className="h-7 w-auto select-none pointer-events-none"
+              style={{
+                filter: isRedBg ? "brightness(0)" : "none",
+              }}
+            />
+          </div>
         </footer>
       </section>
     </main>
