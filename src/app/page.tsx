@@ -221,11 +221,14 @@ export default function HomePage() {
           {SITE.name}
         </h1>
 
-        <div className="grid grid-cols-1 min-[860px]:grid-cols-3 gap-6 sm:gap-8 items-end">
+        <div className="relative z-10 grid grid-cols-1 min-[860px]:grid-cols-3 gap-6 sm:gap-8 items-end">
           <div
             ref={heroPortraitRef}
-            className="relative z-10 order-1 min-[860px]:order-2 flex justify-center self-end origin-bottom will-change-transform"
+            className="relative z-10 order-1 min-[860px]:order-2 flex flex-col items-center self-end origin-bottom will-change-transform"
           >
+            <p className="font-body text-[12px] sm:text-[13px] text-[#8B8B92] tracking-wide mb-2">
+              अभयं सत्त्वसंशुद्धिः।
+            </p>
             <MaskPortrait />
           </div>
 
@@ -261,6 +264,9 @@ export default function HomePage() {
         className="min-h-screen flex items-center px-5 sm:px-8 md:px-12 py-28"
       >
         <div className="max-w-5xl mx-auto w-full">
+          <p className="font-body text-[14px] text-[#E62429] tracking-wide mb-5">
+            मौनं सर्वार्थसाधनम्।
+          </p>
           <p className="font-display text-[clamp(32px,5.2vw,60px)] leading-[1.04] tracking-[-0.015em]">
             {words.map((word, i) => (
               <span
@@ -288,9 +294,14 @@ export default function HomePage() {
           {/* Zone Switcher Bar */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 hairline-b">
             <div>
-              <span className="font-comic text-xl text-[#E62429] block mb-1">
-                ZONE {currentZoneMeta.code} / 05
-              </span>
+              <div className="flex flex-wrap items-baseline gap-3 mb-1">
+                <span className="font-comic text-xl text-[#E62429] glitch">
+                  ZONE {currentZoneMeta.code} / 05
+                </span>
+                <span className="font-body text-[13px] text-[#8B8B92]">
+                  कर्मण्येवाधिकारस्ते।
+                </span>
+              </div>
               <h2 className="font-display text-[clamp(36px,5vw,64px)] leading-[0.9] text-[#ECECEC]">
                 {currentZoneMeta.label}
               </h2>
@@ -447,9 +458,12 @@ export default function HomePage() {
         className="min-h-screen flex flex-col justify-center px-5 sm:px-8 md:px-12 py-28"
       >
         <div className="max-w-6xl mx-auto w-full">
-          <div className="pb-4 hairline-b">
+          <div className="pb-4 hairline-b flex flex-wrap items-baseline justify-between gap-2">
             <span className="font-label text-[13px] md:text-[14px] text-[#8B8B92]">
               Core stack & craft
+            </span>
+            <span className="font-body text-[13px] text-[#8B8B92]">
+              उद्धरेदात्मनात्मानम्।
             </span>
           </div>
 
@@ -478,8 +492,15 @@ export default function HomePage() {
       >
         <WebStrands />
         <div className="relative max-w-6xl mx-auto w-full my-auto">
+          <p
+            className={`font-body text-[14px] tracking-wide mb-4 transition-colors duration-500 ${
+              isRedBg ? "text-[#050505]/80" : "text-[#8B8B92]"
+            }`}
+          >
+            न दैन्यं न पलायनम्।
+          </p>
           <h2
-            className={`font-display text-[clamp(48px,9vw,124px)] leading-[0.88] mb-10 transition-colors duration-500 ${
+            className={`font-display glitch text-[clamp(48px,9vw,124px)] leading-[0.88] mb-10 transition-colors duration-500 ${
               isRedBg ? "text-[#050505]" : "text-[#ECECEC]"
             }`}
           >

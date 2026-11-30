@@ -24,7 +24,7 @@ export default function WorkIndexPage() {
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 hairline-b">
           <div>
-            <span className="font-comic text-2xl text-[#E62429] block mb-2">
+            <span className="font-comic text-2xl text-[#E62429] glitch block mb-2">
               ENGINEERING ARCHIVE ({PROJECTS.length} ISSUES)
             </span>
             <h1 className="font-display text-[clamp(44px,7vw,92px)] leading-[0.88] text-[#ECECEC]">

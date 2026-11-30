@@ -94,15 +94,15 @@ body {
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(236, 236, 236, 0.28);
 }
-/* "dimension split": brief Spider red / ivory offset glitch every few seconds */
+/* "dimension split": brief red/cyan offset glitch every few seconds */
 .glitch {
   animation: glitch 4.5s steps(1) infinite;
 }
 @keyframes glitch {
   0%, 86%, 100% { text-shadow: none; transform: none; }
-  87% { text-shadow: -6px 0 rgba(230, 36, 41, 0.85), 6px 0 rgba(236, 236, 236, 0.7); transform: translateX(3px) skewX(-6deg); }
-  89% { text-shadow: 5px 0 rgba(230, 36, 41, 0.85), -5px 0 rgba(236, 236, 236, 0.7); transform: translateX(-4px); clip-path: inset(10% 0 45% 0); }
-  91% { text-shadow: -3px 0 rgba(230, 36, 41, 0.85), 3px 0 rgba(236, 236, 236, 0.7); transform: none; clip-path: inset(50% 0 5% 0); }
+  87% { text-shadow: -6px 0 rgba(230, 36, 41, 0.75), 6px 0 rgba(0, 220, 255, 0.45); transform: translateX(3px) skewX(-6deg); }
+  89% { text-shadow: 5px 0 rgba(230, 36, 41, 0.75), -5px 0 rgba(0, 220, 255, 0.45); transform: translateX(-4px); clip-path: inset(10% 0 45% 0); }
+  91% { text-shadow: -3px 0 rgba(230, 36, 41, 0.75), 3px 0 rgba(0, 220, 255, 0.45); transform: none; clip-path: inset(50% 0 5% 0); }
   93% { text-shadow: none; clip-path: none; }
 }
 .caret {
