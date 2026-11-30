@@ -129,7 +129,7 @@ export default function WorkIndexPage() {
                                 className={`font-label text-[10px] px-2 py-0.5 ${
                                   project.status === "LIVE"
                                     ? "bg-[#E62429] text-[#050505]"
-                                    : "bg-[#010180] text-[#ECECEC]"
+                                    : "hairline-all text-[#ECECEC]"
                                 }`}
                               >
                                 {project.status}

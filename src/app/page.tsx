@@ -322,7 +322,7 @@ export default function HomePage() {
                     className={`font-label text-[11px] sm:text-[12px] px-3.5 py-2 transition-colors cursor-pointer ${
                       active
                         ? "bg-[#E62429] text-[#050505]"
-                        : "bg-[#010180]/45 text-[#ECECEC]/85 hairline-all hover:bg-[#010180] hover:text-[#ECECEC]"
+                        : "bg-transparent text-[#8B8B92] hairline-all hover:text-[#ECECEC]"
                     }`}
                   >
                     {z.code} · {z.shortLabel} ({count})
@@ -546,7 +546,7 @@ export default function HomePage() {
             <img
               src="/signature.png"
               alt="Niranjan Katwal signature"
-              className="h-7 w-auto select-none pointer-events-none"
+              className="h-11 w-auto select-none pointer-events-none"
               style={{
                 filter: isRedBg ? "brightness(0)" : "none",
               }}

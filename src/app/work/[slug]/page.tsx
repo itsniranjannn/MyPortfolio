@@ -61,7 +61,7 @@ export default function ProjectIssuePage() {
             <span className="font-comic text-3xl sm:text-4xl text-[#E62429]">
               ISSUE {project.issue}
             </span>
-            <span className="font-label text-[12px] px-3 py-1 bg-[#010180] text-[#ECECEC]">
+            <span className="font-label text-[13px] text-[#8B8B92]">
               {zoneMeta?.label} · {project.categoryLabel} · {project.year}
             </span>
           </div>

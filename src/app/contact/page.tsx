@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { SITE } from "@/data/portfolio";
 import { usePortfolio } from "@/components/PortfolioContext";
+import { Magnetic } from "@/components/Magnetic";
 
 export default function ContactPage() {
   const { setActiveSection, setBgColor } = usePortfolio();
@@ -120,12 +121,14 @@ export default function ContactPage() {
               />
             </div>
 
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center rounded-full bg-[#E62429] text-[#050505] font-label text-[13px] md:text-[14px] px-8 py-4 hover:bg-[#ECECEC] transition-colors cursor-pointer"
-            >
-              Send a message
-            </button>
+            <Magnetic>
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center rounded-full bg-[#E62429] text-[#050505] font-label text-[13px] md:text-[14px] px-8 py-4 hover:bg-[#ECECEC] transition-colors cursor-pointer"
+              >
+                Send a message
+              </button>
+            </Magnetic>
           </form>
         )}
 
@@ -164,7 +167,7 @@ export default function ContactPage() {
           <img
             src="/signature.png"
             alt="Niranjan Katwal signature"
-            className="h-7 w-auto opacity-90 select-none pointer-events-none"
+            className="h-11 w-auto opacity-90 select-none pointer-events-none"
           />
         </div>
       </footer>
