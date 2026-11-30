@@ -10,7 +10,7 @@ export default function WorkIndexPage() {
   const [filter, setFilter] = useState<"all" | ProjectZone>("all");
 
   useEffect(() => {
-    setBgColor("#000858");
+    setBgColor("#0B0B0D");
     setActiveSection({ number: "03", label: "Work" });
   }, [setActiveSection, setBgColor]);
 
@@ -129,7 +129,7 @@ export default function WorkIndexPage() {
                                 className={`font-label text-[10px] px-2 py-0.5 ${
                                   project.status === "LIVE"
                                     ? "bg-[#E62429] text-[#050505]"
-                                    : "hairline-all text-[#ECECEC]"
+                                    : "bg-[#010180] text-[#ECECEC]"
                                 }`}
                               >
                                 {project.status}

@@ -21,7 +21,7 @@ export default function ProjectIssuePage() {
   const zoneMeta = PROJECT_ZONES.find((z) => z.id === project.zone);
 
   useEffect(() => {
-    setBgColor("#000858");
+    setBgColor("#0B0B0D");
     setActiveSection({
       number: project.issue.replace("#", ""),
       label: "Issue",
@@ -61,7 +61,7 @@ export default function ProjectIssuePage() {
             <span className="font-comic text-3xl sm:text-4xl text-[#E62429]">
               ISSUE {project.issue}
             </span>
-            <span className="font-label text-[13px] text-[#8B8B92]">
+            <span className="font-label text-[12px] px-3 py-1 bg-[#010180] text-[#ECECEC]">
               {zoneMeta?.label} · {project.categoryLabel} · {project.year}
             </span>
           </div>

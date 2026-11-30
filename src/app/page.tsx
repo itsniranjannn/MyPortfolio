@@ -25,7 +25,7 @@ gsap.registerPlugin(ScrollTrigger);
 const SECTIONS = [
   { id: "origin", number: "01", label: "Origin", bg: "#050505" },
   { id: "about", number: "02", label: "About", bg: "#120707" },
-  { id: "work", number: "03", label: "Work", bg: "#000858" },
+  { id: "work", number: "03", label: "Work", bg: "#0B0B0D" },
   { id: "arsenal", number: "04", label: "Arsenal", bg: "#16161A" },
   { id: "contact", number: "05", label: "Contact", bg: "#E62429" },
 ] as const;
@@ -322,7 +322,7 @@ export default function HomePage() {
                     className={`font-label text-[11px] sm:text-[12px] px-3.5 py-2 transition-colors cursor-pointer ${
                       active
                         ? "bg-[#E62429] text-[#050505]"
-                        : "bg-transparent text-[#8B8B92] hairline-all hover:text-[#ECECEC]"
+                        : "bg-[#010180]/45 text-[#ECECEC]/85 hairline-all hover:bg-[#010180] hover:text-[#ECECEC]"
                     }`}
                   >
                     {z.code} · {z.shortLabel} ({count})
