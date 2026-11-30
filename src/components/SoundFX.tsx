@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
  */
 export function SoundFX() {
   const [on, setOn] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const ctxRef = useRef<AudioContext | null>(null);
   const lastTick = useRef(0);
 
@@ -16,6 +17,10 @@ export function SoundFX() {
     try {
       setOn(localStorage.getItem("sfx") === "on");
     } catch {}
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -89,7 +94,11 @@ export function SoundFX() {
       onClick={toggle}
       aria-pressed={on}
       aria-label={on ? "Turn sound off" : "Turn sound on"}
-      className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden md:flex items-center gap-2 font-label text-[11px] text-[#8B8B92] hover:text-[#ECECEC] transition-colors px-3 py-1.5 cursor-pointer mix-blend-difference"
+      className={`fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden md:flex items-center gap-2 font-label text-[11px] text-[#8B8B92] hover:text-[#ECECEC] transition-all duration-300 px-3 py-1.5 cursor-pointer mix-blend-difference ${
+        scrolled
+          ? "opacity-100 translate-y-0"
+          : "opacity-0 translate-y-2 pointer-events-none"
+      }`}
     >
       <span className="flex items-end gap-[2px] h-3" aria-hidden="true">
         {[0, 1, 2, 3].map((i) => (

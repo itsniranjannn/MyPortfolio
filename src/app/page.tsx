@@ -224,11 +224,8 @@ export default function HomePage() {
         <div className="relative z-10 grid grid-cols-1 min-[860px]:grid-cols-3 gap-6 sm:gap-8 items-end">
           <div
             ref={heroPortraitRef}
-            className="relative z-10 order-1 min-[860px]:order-2 flex flex-col items-center self-end origin-bottom will-change-transform"
+            className="relative z-10 order-1 min-[860px]:order-2 flex justify-center self-end origin-bottom will-change-transform"
           >
-            <p className="font-body text-[12px] sm:text-[13px] text-[#8B8B92] tracking-wide mb-2">
-              अभयं सत्त्वसंशुद्धिः।
-            </p>
             <MaskPortrait />
           </div>
 
@@ -236,6 +233,9 @@ export default function HomePage() {
             ref={leftRoleRef}
             className="order-2 min-[860px]:order-1 max-w-[36ch] min-[860px]:self-center min-[860px]:pb-16 will-change-transform"
           >
+            <p className="inline-block font-body text-[12px] sm:text-[13px] text-[#ECECEC]/80 tracking-wide border-l-2 border-[#E62429] pl-2.5 mb-4">
+              अभयं सत्त्वसंशुद्धिः।
+            </p>
             <h2 className="font-label text-[12px] sm:text-[13px] md:text-[14px] text-[#ECECEC] mb-2">
               {HERO_ROLES.left.title}
             </h2>
@@ -264,9 +264,12 @@ export default function HomePage() {
         className="min-h-screen flex items-center px-5 sm:px-8 md:px-12 py-28"
       >
         <div className="max-w-5xl mx-auto w-full">
-          <p className="font-body text-[14px] text-[#E62429] tracking-wide mb-5">
-            मौनं सर्वार्थसाधनम्।
-          </p>
+          <div className="inline-flex items-center gap-3 mb-6">
+            <span className="w-6 h-[2px] bg-[#E62429]" />
+            <p className="font-body text-[14px] text-[#ECECEC]/85 tracking-wider">
+              मौनं सर्वार्थसाधनम्।
+            </p>
+          </div>
           <p className="font-display text-[clamp(32px,5.2vw,60px)] leading-[1.04] tracking-[-0.015em]">
             {words.map((word, i) => (
               <span
@@ -294,11 +297,11 @@ export default function HomePage() {
           {/* Zone Switcher Bar */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 hairline-b">
             <div>
-              <div className="flex flex-wrap items-baseline gap-3 mb-1">
+              <div className="flex flex-wrap items-center gap-3 mb-1.5">
                 <span className="font-comic text-xl text-[#E62429] glitch">
                   ZONE {currentZoneMeta.code} / 05
                 </span>
-                <span className="font-body text-[13px] text-[#8B8B92]">
+                <span className="font-body text-[13px] text-[#ECECEC]/80 tracking-wide border-l-2 border-[#E62429] pl-2.5">
                   कर्मण्येवाधिकारस्ते।
                 </span>
               </div>
@@ -462,7 +465,7 @@ export default function HomePage() {
             <span className="font-label text-[13px] md:text-[14px] text-[#8B8B92]">
               Core stack & craft
             </span>
-            <span className="font-body text-[13px] text-[#8B8B92]">
+            <span className="font-body text-[13px] text-[#ECECEC]/80 tracking-wide border-r-2 border-[#E62429] pr-2.5">
               उद्धरेदात्मनात्मानम्।
             </span>
           </div>
@@ -493,8 +496,10 @@ export default function HomePage() {
         <WebStrands />
         <div className="relative max-w-6xl mx-auto w-full my-auto">
           <p
-            className={`font-body text-[14px] tracking-wide mb-4 transition-colors duration-500 ${
-              isRedBg ? "text-[#050505]/80" : "text-[#8B8B92]"
+            className={`inline-block font-body text-[14px] tracking-wider border-l-2 pl-3 mb-5 transition-colors duration-500 ${
+              isRedBg
+                ? "text-[#050505]/85 border-[#050505]"
+                : "text-[#8B8B92] border-[#E62429]"
             }`}
           >
             न दैन्यं न पलायनम्।

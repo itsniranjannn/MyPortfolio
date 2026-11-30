@@ -15,8 +15,16 @@ export default function AboutPage() {
   }, [setActiveSection, setBgColor]);
 
   return (
-    <main className="min-h-screen pt-32 pb-28 px-5 sm:px-8 md:px-12">
+    <main className="min-h-screen pt-28 pb-28 px-5 sm:px-8 md:px-12">
       <div className="max-w-5xl mx-auto">
+        {/* Centered Sanskrit Sloka Accent */}
+        <div className="flex flex-col items-center text-center mb-10">
+          <span className="inline-block w-12 h-[2px] bg-[#E62429] mb-3" />
+          <p className="font-body text-[15px] sm:text-[16px] text-[#ECECEC]/90 tracking-wider">
+            अभयं सत्त्वसंशुद्धिः।
+          </p>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-12 items-start pb-16 hairline-b">
           <div>
             <span className="font-comic text-2xl text-[#E62429] block mb-3">
@@ -37,28 +45,29 @@ export default function AboutPage() {
               cleanly without bloat or unnecessary trackers.
             </p>
 
-            <div className="flex flex-wrap items-center gap-6">
+            <div className="flex flex-wrap items-center gap-3.5">
               <a
                 href={SITE.resumeUrl}
                 download="Niranjan_Katwal_CV.pdf"
-                className="inline-flex items-center justify-center rounded-full bg-[#ECECEC] text-[#050505] font-label text-[13px] px-7 py-3.5 hover:bg-[#E62429] hover:text-[#ECECEC] transition-colors"
+                className="inline-flex items-center justify-center rounded-full bg-[#ECECEC] text-[#050505] font-label text-[12px] sm:text-[13px] px-7 py-3.5 hover:bg-[#E62429] hover:text-[#ECECEC] transition-colors"
               >
                 Download CV
               </a>
+              <CurtainLink
+                href="/contact"
+                className="inline-flex items-center justify-center rounded-full hairline-all text-[#ECECEC] font-label text-[12px] sm:text-[13px] px-7 py-3.5 hover:bg-[#ECECEC] hover:text-[#050505] transition-colors"
+              >
+                Send a message
+              </CurtainLink>
               <a
                 href={SITE.gmailUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="font-label text-[13px] text-[#ECECEC] hover:text-[#E62429] transition-colors hairline-b pb-1"
+                className="inline-flex items-center gap-2 rounded-full hairline-all text-[#8B8B92] font-label text-[11px] sm:text-[12px] px-5 py-3.5 hover:text-[#ECECEC] hover:border-[#E62429] transition-colors"
               >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#E62429]" />
                 {SITE.email}
               </a>
-              <CurtainLink
-                href="/contact"
-                className="font-label text-[13px] text-[#8B8B92] hover:text-[#ECECEC] transition-colors hairline-b pb-1"
-              >
-                Send a message
-              </CurtainLink>
             </div>
           </div>
 
@@ -68,7 +77,7 @@ export default function AboutPage() {
               <img
                 src="/signature.png"
                 alt="Niranjan Katwal signature"
-                className="absolute -bottom-8 -right-4 sm:-bottom-12 sm:-right-12 z-20 w-48 sm:w-72 h-auto select-none pointer-events-none"
+                className="absolute -bottom-5 -right-3 sm:-bottom-7 sm:-right-6 z-20 w-32 sm:w-40 h-auto select-none pointer-events-none"
                 style={{
                   filter: "drop-shadow(0 2px 6px rgba(5, 5, 5, 0.85))",
                 }}

@@ -46,15 +46,23 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => {
+    const checkInitial = () => {
       setReducedMotion(mq.matches);
       if (mq.matches) {
         setLoaderDone(true);
+        return;
       }
+      try {
+        if (sessionStorage.getItem("nk_loader_seen") === "1") {
+          setLoaderDone(true);
+        } else {
+          sessionStorage.setItem("nk_loader_seen", "1");
+        }
+      } catch {}
     };
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
+    checkInitial();
+    mq.addEventListener("change", checkInitial);
+    return () => mq.removeEventListener("change", checkInitial);
   }, []);
 
   // Initialize Lenis smooth scroll when reduced motion is off
