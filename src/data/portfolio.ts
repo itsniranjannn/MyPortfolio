@@ -38,10 +38,12 @@ export const SITE = {
   name: "NIRANJAN KATWAL",
   shortName: "Niranjan Katwal",
   email: "katwalniranjan7@gmail.com",
+  gmailUrl:
+    "https://mail.google.com/mail/?view=cm&fs=1&to=katwalniranjan7@gmail.com",
   github: "https://github.com/itsniranjannn",
   resumeUrl: "/Niranjan_Katwal_CV.pdf",
   copyrightYear: "2026",
-  nepaliGreeting: "काठमाडौँबाट निर्मित — Built from Kathmandu",
+  nepaliGreeting: "Built with intent · Kathmandu, Nepal",
 };
 
 export const LOADER_GREETINGS = [

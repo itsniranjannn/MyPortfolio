@@ -17,9 +17,18 @@ export default function ContactPage() {
     setActiveSection({ number: "05", label: "Contact" });
   }, [setActiveSection, setBgColor]);
 
+  const buildGmailComposeUrl = () => {
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name.trim()}`);
+    const body = encodeURIComponent(
+      `${message.trim()}\n\n---\nFrom: ${name.trim()} (${email.trim()})`
+    );
+    return `${SITE.gmailUrl}&su=${subject}&body=${body}`;
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
+    window.open(buildGmailComposeUrl(), "_blank", "noopener,noreferrer");
     setSent(true);
   };
 
@@ -29,7 +38,7 @@ export default function ContactPage() {
         <span className="font-comic text-2xl text-[#E62429] block mb-3">
           ISSUE #05 — CONTACT
         </span>
-        <h1 className="font-display text-[clamp(44px,7.5vw,92px)] leading-[0.88] text-[#ECECEC] mb-6">
+        <h1 className="font-display glitch text-[clamp(44px,7.5vw,92px)] leading-[0.88] text-[#ECECEC] mb-6">
           LET&apos;S BUILD SOMETHING<span className="text-[#E62429]">.</span>
         </h1>
         <p className="font-body text-[#8B8B92] max-w-[54ch] mb-12">
@@ -40,12 +49,15 @@ export default function ContactPage() {
         {sent ? (
           <div className="p-8 bg-[#16161A] hairline-all mb-12">
             <span className="font-comic text-2xl text-[#E62429] block mb-2">
-              MESSAGE READY
+              GMAIL COMPOSE OPENED
             </span>
             <p className="font-body text-[#ECECEC] max-w-[54ch] mb-6">
-              Thanks, {name}. You can also reach me directly at{" "}
+              Thanks, {name}. Your pre-filled message has been opened in Gmail
+              addressed to{" "}
               <a
-                href={`mailto:${SITE.email}`}
+                href={buildGmailComposeUrl()}
+                target="_blank"
+                rel="noreferrer"
                 className="text-[#E62429] underline underline-offset-4"
               >
                 {SITE.email}
@@ -135,7 +147,9 @@ export default function ContactPage() {
         {/* Direct links */}
         <div className="pt-8 hairline-t flex flex-wrap items-center gap-6 font-label text-[13px] text-[#ECECEC]">
           <a
-            href={`mailto:${SITE.email}`}
+            href={SITE.gmailUrl}
+            target="_blank"
+            rel="noreferrer"
             className="hover:text-[#E62429] transition-colors"
           >
             {SITE.email}

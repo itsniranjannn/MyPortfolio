@@ -46,7 +46,9 @@ export default function AboutPage() {
                 Download CV
               </a>
               <a
-                href={`mailto:${SITE.email}`}
+                href={SITE.gmailUrl}
+                target="_blank"
+                rel="noreferrer"
                 className="font-label text-[13px] text-[#ECECEC] hover:text-[#E62429] transition-colors hairline-b pb-1"
               >
                 {SITE.email}
