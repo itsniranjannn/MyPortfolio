@@ -50,8 +50,8 @@ export function MaskPortrait({ compact = false }: { compact?: boolean }) {
         onKeyDown={handleKeyDown}
         className={`relative overflow-visible cursor-crosshair select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E62429] ${
           compact
-            ? "w-[240px] h-[240px] sm:w-[280px] sm:h-[280px]"
-            : "h-[62vh] sm:h-[74vh] lg:h-[80vh] aspect-square max-w-[92vw]"
+            ? "w-[220px] h-[220px] sm:w-[280px] sm:h-[280px]"
+            : "h-[44vh] sm:h-[62vh] md:h-[74vh] lg:h-[80vh] aspect-square max-w-[88vw]"
         }`}
       >
         {/* Base Layer: User Portrait with 20px white silhouette border */}

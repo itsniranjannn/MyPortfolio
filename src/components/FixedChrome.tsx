@@ -57,13 +57,13 @@ export function FixedChrome() {
     <>
       {/* Top navigation — switches cleanly for crisp contrast on every background */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-8 md:px-16 py-5 pointer-events-none transition-colors duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-8 md:px-16 py-4 sm:py-5 pointer-events-none transition-colors duration-500 ${
           isRedBg ? "text-[#050505]" : "text-[#ECECEC]"
         }`}
       >
         <CurtainLink
           href="/"
-          className="font-label text-[12px] sm:text-[13px] md:text-[14px] whitespace-nowrap pointer-events-auto hover:opacity-75 transition-opacity"
+          className="font-label text-[11px] sm:text-[13px] md:text-[14px] whitespace-nowrap pointer-events-auto hover:opacity-75 transition-opacity"
         >
           {SITE.shortName}
         </CurtainLink>
@@ -74,19 +74,19 @@ export function FixedChrome() {
         >
           <CurtainLink
             href="/work"
-            className="font-label text-[12px] sm:text-[13px] md:text-[14px] hover:opacity-75 transition-opacity"
+            className="font-label text-[11px] sm:text-[13px] md:text-[14px] hover:opacity-75 transition-opacity"
           >
             Work
           </CurtainLink>
           <CurtainLink
             href="/#arsenal"
-            className="font-label text-[12px] sm:text-[13px] md:text-[14px] hover:opacity-75 transition-opacity"
+            className="font-label text-[11px] sm:text-[13px] md:text-[14px] hover:opacity-75 transition-opacity"
           >
             Arsenal
           </CurtainLink>
           <CurtainLink
             href="/contact"
-            className="font-label text-[12px] sm:text-[13px] md:text-[14px] hover:opacity-75 transition-opacity"
+            className="font-label text-[11px] sm:text-[13px] md:text-[14px] hover:opacity-75 transition-opacity"
           >
             Contact
           </CurtainLink>
@@ -95,7 +95,7 @@ export function FixedChrome() {
 
       {/* Bottom-left section label */}
       <div
-        className="fixed bottom-5 left-5 sm:left-8 md:left-12 z-40 pointer-events-none flex items-baseline gap-2.5"
+        className="fixed bottom-4 left-4 sm:bottom-5 sm:left-8 md:left-12 z-40 pointer-events-none flex items-baseline gap-2.5"
         aria-live="polite"
       >
         <span

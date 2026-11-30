@@ -174,18 +174,18 @@ export default function ProjectIssuePage() {
         </div>
 
         {/* Next Issue */}
-        <div className="pt-12 flex items-center justify-between gap-4">
+        <div className="pt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <span className="font-label text-[13px] text-[#8B8B92]">
             Next issue
           </span>
           <CurtainLink
             href={`/work/${nextProject.slug}`}
-            className="group flex items-baseline gap-4 hover:text-[#E62429] transition-colors"
+            className="group flex items-baseline gap-3 sm:gap-4 hover:text-[#E62429] transition-colors"
           >
             <span className="font-comic text-2xl text-[#E62429]">
               {nextProject.issue}
             </span>
-            <span className="font-display text-3xl sm:text-5xl">
+            <span className="font-display text-2xl sm:text-5xl">
               {nextProject.title} →
             </span>
           </CurtainLink>

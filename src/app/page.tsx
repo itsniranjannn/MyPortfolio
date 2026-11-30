@@ -214,14 +214,14 @@ export default function HomePage() {
       {/* STEP 1: ORIGIN (HERO) */}
       <section
         id="origin"
-        className="relative min-h-screen flex flex-col justify-end pt-20 pb-0 px-5 sm:px-8 md:px-12 overflow-hidden"
+        className="relative min-h-screen flex flex-col justify-end pt-24 pb-0 px-4 sm:px-8 md:px-12 overflow-hidden"
       >
         <HeroName />
         <h1 ref={heroNameRef} className="sr-only">
           {SITE.name}
         </h1>
 
-        <div className="grid grid-cols-1 min-[860px]:grid-cols-3 gap-8 items-end">
+        <div className="grid grid-cols-1 min-[860px]:grid-cols-3 gap-6 sm:gap-8 items-end">
           <div
             ref={heroPortraitRef}
             className="relative z-10 order-1 min-[860px]:order-2 flex justify-center self-end origin-bottom will-change-transform"
@@ -233,22 +233,22 @@ export default function HomePage() {
             ref={leftRoleRef}
             className="order-2 min-[860px]:order-1 max-w-[36ch] min-[860px]:self-center min-[860px]:pb-16 will-change-transform"
           >
-            <h2 className="font-label text-[13px] md:text-[14px] text-[#ECECEC] mb-2">
+            <h2 className="font-label text-[12px] sm:text-[13px] md:text-[14px] text-[#ECECEC] mb-2">
               {HERO_ROLES.left.title}
             </h2>
-            <p className="font-body text-[#8B8B92]">
+            <p className="font-body text-[15px] sm:text-[17px] text-[#8B8B92]">
               {HERO_ROLES.left.description}
             </p>
           </div>
 
           <div
             ref={rightRoleRef}
-            className="order-3 min-[860px]:order-3 max-w-[36ch] min-[860px]:ml-auto min-[860px]:text-right min-[860px]:self-center min-[860px]:pb-16 pb-16 will-change-transform"
+            className="order-3 min-[860px]:order-3 max-w-[36ch] min-[860px]:ml-auto min-[860px]:text-right min-[860px]:self-center min-[860px]:pb-16 pb-20 will-change-transform"
           >
-            <h2 className="font-label text-[13px] md:text-[14px] text-[#ECECEC] mb-2">
+            <h2 className="font-label text-[12px] sm:text-[13px] md:text-[14px] text-[#ECECEC] mb-2">
               {HERO_ROLES.right.title}
             </h2>
-            <p className="font-body text-[#8B8B92]">
+            <p className="font-body text-[15px] sm:text-[17px] text-[#8B8B92]">
               {HERO_ROLES.right.description}
             </p>
           </div>
@@ -339,7 +339,7 @@ export default function HomePage() {
                 key={project.slug}
                 onMouseEnter={() => setHoveredProject(project)}
                 onMouseLeave={() => setHoveredProject(null)}
-                className="work-row group grid grid-cols-[auto_1fr_auto] md:grid-cols-[72px_1fr_200px_140px] items-center gap-4 sm:gap-6 py-6 sm:py-7 px-1 transition-all duration-300 ease-out md:hover:bg-[#ECECEC] md:hover:text-[#050505] md:hover:px-6"
+                className="work-row group grid grid-cols-[auto_1fr] sm:grid-cols-[auto_1fr_auto] md:grid-cols-[72px_1fr_200px_140px] items-center gap-3 sm:gap-6 py-5 sm:py-7 px-1 transition-all duration-300 ease-out md:hover:bg-[#ECECEC] md:hover:text-[#050505] md:hover:px-6"
               >
                 <span className="font-comic text-2xl sm:text-3xl text-[#E62429]">
                   {project.issue}
@@ -349,10 +349,10 @@ export default function HomePage() {
                   href={`/work/${project.slug}`}
                   className="block min-w-0"
                 >
-                  <span className="font-display text-[clamp(28px,4vw,54px)] leading-[0.95] tracking-[-0.02em] text-[#ECECEC] md:group-hover:text-[#050505] transition-colors block">
+                  <span className="font-display text-[clamp(26px,4vw,54px)] leading-[0.95] tracking-[-0.02em] text-[#ECECEC] md:group-hover:text-[#050505] transition-colors block">
                     {project.title}
                   </span>
-                  <span className="font-body text-[14px] text-[#8B8B92] md:group-hover:text-[#050505]/80 mt-1 block truncate max-w-[54ch]">
+                  <span className="font-body text-[13px] sm:text-[14px] text-[#8B8B92] md:group-hover:text-[#050505]/80 mt-1 block truncate max-w-[54ch]">
                     {project.coverSummary}
                   </span>
                 </CurtainLink>
@@ -361,7 +361,7 @@ export default function HomePage() {
                   {project.categoryLabel}
                 </span>
 
-                <div className="flex items-center justify-end gap-3">
+                <div className="col-span-2 sm:col-span-1 flex items-center justify-end gap-3">
                   {project.liveUrl && (
                     <a
                       href={project.liveUrl}
