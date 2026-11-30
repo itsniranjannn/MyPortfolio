@@ -10,7 +10,7 @@ export default function WorkIndexPage() {
   const [filter, setFilter] = useState<"all" | ProjectZone>("all");
 
   useEffect(() => {
-    setBgColor("#0B0B0D");
+    setBgColor("#000858");
     setActiveSection({ number: "03", label: "Work" });
   }, [setActiveSection, setBgColor]);
 

@@ -21,7 +21,7 @@ export default function ProjectIssuePage() {
   const zoneMeta = PROJECT_ZONES.find((z) => z.id === project.zone);
 
   useEffect(() => {
-    setBgColor("#0B0B0D");
+    setBgColor("#000858");
     setActiveSection({
       number: project.issue.replace("#", ""),
       label: "Issue",

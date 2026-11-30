@@ -25,7 +25,7 @@ gsap.registerPlugin(ScrollTrigger);
 const SECTIONS = [
   { id: "origin", number: "01", label: "Origin", bg: "#050505" },
   { id: "about", number: "02", label: "About", bg: "#120707" },
-  { id: "work", number: "03", label: "Work", bg: "#0B0B0D" },
+  { id: "work", number: "03", label: "Work", bg: "#000858" },
   { id: "arsenal", number: "04", label: "Arsenal", bg: "#16161A" },
   { id: "contact", number: "05", label: "Contact", bg: "#E62429" },
 ] as const;
