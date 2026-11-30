@@ -89,6 +89,218 @@ body {
   color: #050505;
 }
 
+/* ---- Hero name ---- */
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(236, 236, 236, 0.28);
+}
+/* "dimension split": brief red/cyan offset glitch every few seconds */
+.glitch {
+  animation: glitch 4.5s steps(1) infinite;
+}
+@keyframes glitch {
+  0%, 86%, 100% { text-shadow: none; transform: none; }
+  87% { text-shadow: -6px 0 rgba(230, 36, 41, 0.75), 6px 0 rgba(0, 220, 255, 0.45); transform: translateX(3px) skewX(-6deg); }
+  89% { text-shadow: 5px 0 rgba(230, 36, 41, 0.75), -5px 0 rgba(0, 220, 255, 0.45); transform: translateX(-4px); clip-path: inset(10% 0 45% 0); }
+  91% { text-shadow: -3px 0 rgba(230, 36, 41, 0.75), 3px 0 rgba(0, 220, 255, 0.45); transform: none; clip-path: inset(50% 0 5% 0); }
+  93% { text-shadow: none; clip-path: none; }
+}
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -2px;
+  background: #e62429;
+  animation: blink 0.9s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Red sweep under work rows */
+.work-row { position: relative; }
+.work-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 3px;
+  width: 100%;
+  background: #e62429;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.work-row:hover::before { transform: scaleX(1); }
+
+.link-underline {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline:hover { background-size: 100% 1px; }
+
+/* keep page content above the web canvas */
+main, footer { position: relative; z-index: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch, .caret, .wl-pulse { animation: none !important; }
+}
+
+/* ---- 404 ---- */
+/* drops in on the thread with a bounce, then keeps swinging */
+.nf-swing {
+  transform-origin: 50% 0;
+  animation: nf-drop 1.1s cubic-bezier(0.3, 1.5, 0.5, 1) both,
+    nf-swing 3.4s 1.1s ease-in-out infinite;
+}
+@keyframes nf-drop {
+  from { transform: translateY(-110%) rotate(0deg); }
+  to { transform: translateY(0) rotate(0deg); }
+}
+@keyframes nf-swing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(6deg); }
+  75% { transform: rotate(-6deg); }
+}
+.nf-draw {
+  stroke-dasharray: 360;
+  stroke-dashoffset: 360;
+  animation: nf-draw 1.2s 0.2s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+@keyframes nf-draw { to { stroke-dashoffset: 0; } }
+
+/* ---- Sound toggle bars ---- */
+.sfx-bar { animation: sfx 0.9s ease-in-out infinite; }
+@keyframes sfx {
+  0%, 100% { height: 3px; }
+  50% { height: 12px; }
+}
+
+/* ---- Comic mode Easter egg (type "web") ---- */
+html.comic .font-display {
+  font-family: var(--font-bangers), Impact, sans-serif;
+  letter-spacing: 0.03em;
+  text-shadow: 4px 4px 0 #e62429, 7px 7px 0 #000;
+}
+html.comic section,
+html.comic article {
+  outline: 4px solid #050505;
+  outline-offset: -14px;
+  box-shadow: inset 0 0 0 14px #ececec;
+}
+html.comic img {
+  transform: rotate(-1.2deg);
+  box-shadow: 6px 6px 0 #050505;
+}
+html.comic .work-row:nth-child(odd) { transform: rotate(-0.6deg); }
+html.comic .work-row:nth-child(even) { transform: rotate(0.6deg); }
+.comic-toast {
+  transform: translate(-50%, -50%) rotate(-8deg);
+  text-shadow: 5px 5px 0 #e62429, 10px 10px 0 #000;
+  animation: comic-pop 1.4s cubic-bezier(0.3, 1.6, 0.5, 1) forwards;
+}
+@keyframes comic-pop {
+  0% { transform: translate(-50%, -50%) rotate(-8deg) scale(0.2); opacity: 0; }
+  20% { transform: translate(-50%, -50%) rotate(-8deg) scale(1.1); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translate(-50%, -50%) rotate(-8deg) scale(1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-swing, .sfx-bar { animation: none !important; }
+  .nf-draw { stroke-dashoffset: 0; animation: none; }
+}
+
+/* ---- Web loader ---- */
+.web-loader {
+  background: radial-gradient(circle at 50% 45%, #2a0709 0%, #120707 35%, #050505 75%);
+}
+.wl-pulse {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 60vmin;
+  height: 60vmin;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 36, 41, 0.35), transparent 65%);
+  animation: wl-pulse 1.4s ease-in-out infinite;
+}
+@keyframes wl-pulse {
+  50% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 0.6;
+  }
+}
+.wl-greet {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%) scale(0.3);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+  font-family: var(--font-bangers), Impact, sans-serif;
+  font-size: clamp(52px, 11vw, 120px);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: #ececec;
+  text-shadow: 4px 4px 0 #e62429, 8px 8px 0 #000;
+  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.2s;
+}
+.wl-greet.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.wl-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e62429;
+  box-shadow: 0 0 12px #e62429;
+  flex: none;
+}
+.wl-word {
+  display: inline-block;
+}
+.wl-word.pop {
+  animation: wl-pop 0.26s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes wl-pop {
+  from {
+    transform: scale(0.55) rotate(-8deg);
+    opacity: 0.3;
+  }
+}
+.wl-burst {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  font: 28px var(--font-bangers), Impact, sans-serif;
+  color: #e62429;
+  letter-spacing: 0.06em;
+  transform: translate(-50%, -50%) scale(0) rotate(-12deg);
+  opacity: 0;
+  text-shadow: 2px 2px 0 #000;
+  pointer-events: none;
+}
+.wl-burst.go {
+  animation: wl-burst 0.7s ease-out forwards;
+}
+@keyframes wl-burst {
+  30% {
+    opacity: 1;
+    transform: translate(-50%, calc(-50% - 22vmin)) scale(1.2) rotate(-12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% - 26vmin)) scale(1) rotate(-12deg);
+  }
+}
+
 @property --spotlight-r {
   syntax: "<length>";
   inherits: false;

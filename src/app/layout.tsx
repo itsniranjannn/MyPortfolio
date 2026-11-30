@@ -5,6 +5,9 @@ import { PortfolioProvider } from "@/components/PortfolioContext";
 import { LoaderCurtain } from "@/components/LoaderCurtain";
 import { FixedChrome } from "@/components/FixedChrome";
 import { CustomCursor } from "@/components/CustomCursor";
+import { WebField } from "@/components/WebField";
+import { SoundFX } from "@/components/SoundFX";
+import { ComicMode } from "@/components/ComicMode";
 
 const anton = Anton({
   weight: "400",
@@ -53,6 +56,9 @@ export default function RootLayout({
       <body>
         <PortfolioProvider>
           <CustomCursor />
+          <WebField />
+          <SoundFX />
+          <ComicMode />
           <LoaderCurtain />
           <FixedChrome />
           <div className="relative min-h-screen">{children}</div>

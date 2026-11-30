@@ -1,38 +1,28 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { LOADER_GREETINGS } from "@/data/portfolio";
 import { usePortfolio } from "./PortfolioContext";
+import { WebLoader } from "./WebLoader";
 
 export function LoaderCurtain() {
   const { loaderDone, setLoaderDone, isTransitioning, reducedMotion } =
     usePortfolio();
-  const [index, setIndex] = useState(0);
   const [slidingOut, setSlidingOut] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => {
-    if (reducedMotion || loaderDone) return;
+  // Web loader finished (or skipped): lift the curtain, then reveal the page
+  const handleDone = useCallback(() => {
+    setSlidingOut(true);
+    timer.current = setTimeout(() => setLoaderDone(true), 650);
+  }, [setLoaderDone]);
 
-    const stepMs = 280;
-    const interval = setInterval(() => {
-      setIndex((prev) => {
-        if (prev >= LOADER_GREETINGS.length - 1) {
-          clearInterval(interval);
-          setTimeout(() => {
-            setSlidingOut(true);
-            setTimeout(() => {
-              setLoaderDone(true);
-            }, 650);
-          }, 220);
-          return prev;
-        }
-        return prev + 1;
-      });
-    }, stepMs);
-
-    return () => clearInterval(interval);
-  }, [loaderDone, reducedMotion, setLoaderDone]);
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    []
+  );
 
   return (
     <>
@@ -48,15 +38,7 @@ export function LoaderCurtain() {
             className="fixed inset-0 z-[100] flex items-center justify-center bg-[#050505] select-none"
             aria-label="Loading portfolio"
           >
-            <div className="flex items-center gap-4 px-6">
-              <span
-                className="inline-block h-3.5 w-3.5 rounded-full bg-[#E62429] shrink-0"
-                aria-hidden="true"
-              />
-              <span className="font-comic text-5xl sm:text-7xl md:text-8xl text-[#ECECEC] tracking-wide">
-                {LOADER_GREETINGS[index]?.text}
-              </span>
-            </div>
+            <WebLoader onDone={handleDone} />
           </motion.div>
         )}
       </AnimatePresence>

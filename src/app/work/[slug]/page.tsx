@@ -1,14 +1,19 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useParams } from "next/navigation";
 import { PROJECT_ZONES, PROJECTS } from "@/data/portfolio";
 import { usePortfolio } from "@/components/PortfolioContext";
 import { CurtainLink } from "@/components/CurtainLink";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function ProjectIssuePage() {
   const params = useParams<{ slug: string }>();
-  const { setActiveSection, setBgColor } = usePortfolio();
+  const { setActiveSection, setBgColor, reducedMotion } = usePortfolio();
+  const rootRef = useRef<HTMLElement>(null);
 
   const index = PROJECTS.findIndex((p) => p.slug === params.slug);
   const project = index >= 0 ? PROJECTS[index] : PROJECTS[0];
@@ -23,8 +28,32 @@ export default function ProjectIssuePage() {
     });
   }, [project.issue, setActiveSection, setBgColor]);
 
+  // Case-study motion: title rises, cover wipes open and drifts, sections
+  // and gallery shots reveal as they scroll in
+  useEffect(() => {
+    if (reducedMotion) return;
+    const ctx = gsap.context(() => {
+      gsap.from(".cs-title", { yPercent: 100, opacity: 0, duration: 1, ease: "power4.out", delay: 0.2 });
+      gsap.fromTo(".cs-cover", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.3, ease: "power4.inOut", delay: 0.35 });
+      gsap.to(".cs-cover img", {
+        yPercent: 12, ease: "none",
+        scrollTrigger: { trigger: ".cs-cover", start: "top top", end: "bottom top", scrub: true },
+      });
+      gsap.utils.toArray<HTMLElement>(".cs-section").forEach((el) =>
+        gsap.from(el, { y: 40, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } })
+      );
+      gsap.utils.toArray<HTMLElement>(".cs-shot").forEach((el, i) =>
+        gsap.fromTo(el, { clipPath: "inset(100% 0 0 0)", y: 30 }, {
+          clipPath: "inset(0% 0 0 0)", y: 0, duration: 1, ease: "power3.out", delay: (i % 2) * 0.12,
+          scrollTrigger: { trigger: el, start: "top 88%" },
+        })
+      );
+    }, rootRef);
+    return () => ctx.revert();
+  }, [reducedMotion, project.slug]);
+
   return (
-    <main className="min-h-screen pt-32 pb-28 px-5 sm:px-8 md:px-12">
+    <main ref={rootRef} className="min-h-screen pt-32 pb-28 px-5 sm:px-8 md:px-12">
       <article className="max-w-5xl mx-auto">
         {/* Issue Cover */}
         <header className="pb-10 hairline-b">
@@ -37,16 +66,18 @@ export default function ProjectIssuePage() {
             </span>
           </div>
 
-          <h1 className="font-display text-[clamp(44px,8vw,96px)] leading-[0.88] text-[#ECECEC] mb-6">
-            {project.title}
-          </h1>
+          <div className="overflow-hidden mb-6">
+            <h1 className="cs-title font-display text-[clamp(44px,8vw,96px)] leading-[0.88] text-[#ECECEC]">
+              {project.title}
+            </h1>
+          </div>
 
           <p className="font-body text-[#ECECEC]/90 max-w-[58ch]">
             {project.coverSummary}
           </p>
 
           {project.previewImage && (
-            <div className="mt-8 overflow-hidden bg-[#16161A] hairline-all">
+            <div className="cs-cover mt-8 overflow-hidden bg-[#16161A] hairline-all">
               <img
                 src={project.previewImage}
                 alt={`${project.title} preview`}
@@ -58,35 +89,35 @@ export default function ProjectIssuePage() {
 
         {/* Issue Sections */}
         <div className="divide-y divide-[rgba(236,236,236,0.14)]">
-          <section className="py-8 grid grid-cols-1 md:grid-cols-[180px_1fr] gap-4">
+          <section className="cs-section py-8 grid grid-cols-1 md:grid-cols-[180px_1fr] gap-4">
             <h2 className="font-label text-[13px] text-[#E62429]">Problem</h2>
             <p className="font-body text-[#ECECEC] max-w-[58ch]">
               {project.problem}
             </p>
           </section>
 
-          <section className="py-8 grid grid-cols-1 md:grid-cols-[180px_1fr] gap-4">
+          <section className="cs-section py-8 grid grid-cols-1 md:grid-cols-[180px_1fr] gap-4">
             <h2 className="font-label text-[13px] text-[#E62429]">Role</h2>
             <p className="font-body text-[#ECECEC] max-w-[58ch]">
               {project.role}
             </p>
           </section>
 
-          <section className="py-8 grid grid-cols-1 md:grid-cols-[180px_1fr] gap-4">
+          <section className="cs-section py-8 grid grid-cols-1 md:grid-cols-[180px_1fr] gap-4">
             <h2 className="font-label text-[13px] text-[#E62429]">Build</h2>
             <p className="font-body text-[#ECECEC] max-w-[58ch]">
               {project.build}
             </p>
           </section>
 
-          <section className="py-8 grid grid-cols-1 md:grid-cols-[180px_1fr] gap-4">
+          <section className="cs-section py-8 grid grid-cols-1 md:grid-cols-[180px_1fr] gap-4">
             <h2 className="font-label text-[13px] text-[#E62429]">Outcome</h2>
             <p className="font-body text-[#ECECEC] max-w-[58ch]">
               {project.outcome}
             </p>
           </section>
 
-          <section className="py-8 grid grid-cols-1 md:grid-cols-[180px_1fr] gap-4">
+          <section className="cs-section py-8 grid grid-cols-1 md:grid-cols-[180px_1fr] gap-4">
             <h2 className="font-label text-[13px] text-[#8B8B92]">Stack</h2>
             <p className="font-label text-[13px] text-[#ECECEC]">
               {project.stack.join(" · ")}
@@ -104,7 +135,7 @@ export default function ProjectIssuePage() {
               {project.gallery.map((item) => (
                 <figure
                   key={item.src}
-                  className="bg-[#16161A] hairline-all overflow-hidden"
+                  className="cs-shot bg-[#16161A] hairline-all overflow-hidden"
                 >
                   <img
                     src={item.src}

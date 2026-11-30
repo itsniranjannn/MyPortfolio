@@ -16,6 +16,9 @@ import {
 import { usePortfolio } from "@/components/PortfolioContext";
 import { MaskPortrait } from "@/components/MaskPortrait";
 import { CurtainLink } from "@/components/CurtainLink";
+import { HeroName } from "@/components/HeroName";
+import { Magnetic } from "@/components/Magnetic";
+import { WebStrands } from "@/components/WebStrands";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -123,6 +126,47 @@ export default function HomePage() {
         });
       }
 
+      // Work rows: hidden until the section scrolls in, then staggered up
+      gsap.set("#work .work-row", { opacity: 0, y: 40 });
+      ScrollTrigger.create({
+        trigger: "#work",
+        start: "top 60%",
+        once: true,
+        onEnter: () =>
+          gsap.to("#work .work-row", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.09 }),
+      });
+
+      // Arsenal: giant words slide in from alternating sides
+      gsap.utils.toArray<HTMLElement>("#arsenal .arsenal-row").forEach((row, i) => {
+        gsap.from(row.querySelector("h3"), {
+          xPercent: i % 2 === 0 ? -25 : 25, opacity: 0, duration: 1, ease: "power3.out",
+          scrollTrigger: { trigger: row, start: "top 85%" },
+        });
+        gsap.from(row.querySelector("p"), {
+          y: 20, opacity: 0, duration: 0.8, delay: 0.2, ease: "power3.out",
+          scrollTrigger: { trigger: row, start: "top 85%" },
+        });
+      });
+
+      // Arsenal words lean with scroll speed (velocity skew)
+      const skewTo = gsap.quickTo("#arsenal h3", "skewX", { duration: 0.4, ease: "power3.out" });
+      ScrollTrigger.create({
+        trigger: "#arsenal",
+        start: "top bottom",
+        end: "bottom top",
+        onUpdate: (self) => skewTo(gsap.utils.clamp(-12, 12, self.getVelocity() / -250)),
+      });
+
+      // Contact heading: lines rise out of a mask
+      gsap.from("#contact .contact-line", {
+        yPercent: 110, duration: 1.1, ease: "power4.out", stagger: 0.15,
+        scrollTrigger: { trigger: "#contact", start: "top 55%" },
+      });
+      gsap.from("#contact .contact-cta", {
+        y: 30, opacity: 0, duration: 0.8, delay: 0.5, ease: "power3.out",
+        scrollTrigger: { trigger: "#contact", start: "top 55%" },
+      });
+
       const wordEls = aboutWordsRef.current.filter(Boolean);
       if (wordEls.length > 0) {
         gsap.fromTo(
@@ -146,6 +190,21 @@ export default function HomePage() {
     return () => ctx.revert();
   }, [reducedMotion, setActiveSection, setBgColor]);
 
+  // Re-stagger rows whenever the zone tab changes (skip the first render)
+  const firstZoneRender = useRef(true);
+  useEffect(() => {
+    if (firstZoneRender.current) {
+      firstZoneRender.current = false;
+      return;
+    }
+    if (reducedMotion) return;
+    gsap.fromTo(
+      "#work .work-row",
+      { opacity: 0, y: 30, x: -20 },
+      { opacity: 1, y: 0, x: 0, duration: 0.6, ease: "power3.out", stagger: 0.07 }
+    );
+  }, [activeZone, reducedMotion]);
+
   const handleWorkMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     setCursorPos({ x: e.clientX, y: e.clientY });
   };
@@ -155,8 +214,9 @@ export default function HomePage() {
       {/* STEP 1: ORIGIN (HERO) */}
       <section
         id="origin"
-        className="min-h-screen flex flex-col justify-end pt-20 pb-0 px-5 sm:px-8 md:px-12 overflow-hidden"
+        className="relative min-h-screen flex flex-col justify-end pt-20 pb-0 px-5 sm:px-8 md:px-12 overflow-hidden"
       >
+        <HeroName />
         <h1 ref={heroNameRef} className="sr-only">
           {SITE.name}
         </h1>
@@ -164,7 +224,7 @@ export default function HomePage() {
         <div className="grid grid-cols-1 min-[860px]:grid-cols-3 gap-8 items-end">
           <div
             ref={heroPortraitRef}
-            className="order-1 min-[860px]:order-2 flex justify-center self-end origin-bottom will-change-transform"
+            className="relative z-10 order-1 min-[860px]:order-2 flex justify-center self-end origin-bottom will-change-transform"
           >
             <MaskPortrait />
           </div>
@@ -279,7 +339,7 @@ export default function HomePage() {
                 key={project.slug}
                 onMouseEnter={() => setHoveredProject(project)}
                 onMouseLeave={() => setHoveredProject(null)}
-                className="group grid grid-cols-[auto_1fr_auto] md:grid-cols-[72px_1fr_200px_140px] items-center gap-4 sm:gap-6 py-6 sm:py-7 px-1 transition-all duration-300 ease-out md:hover:bg-[#ECECEC] md:hover:text-[#050505] md:hover:px-6"
+                className="work-row group grid grid-cols-[auto_1fr_auto] md:grid-cols-[72px_1fr_200px_140px] items-center gap-4 sm:gap-6 py-6 sm:py-7 px-1 transition-all duration-300 ease-out md:hover:bg-[#ECECEC] md:hover:text-[#050505] md:hover:px-6"
               >
                 <span className="font-comic text-2xl sm:text-3xl text-[#E62429]">
                   {project.issue}
@@ -343,6 +403,10 @@ export default function HomePage() {
             style={{
               left: `${cursorPos.x + 22}px`,
               top: `${cursorPos.y + 22}px`,
+              // 3D tilt that leans with the cursor's position on screen
+              transform: reducedMotion
+                ? undefined
+                : `perspective(700px) rotateY(${(cursorPos.x / (typeof window !== "undefined" ? window.innerWidth : 1) - 0.5) * -24}deg) rotateX(${(cursorPos.y / (typeof window !== "undefined" ? window.innerHeight : 1) - 0.5) * 16}deg)`,
             }}
             aria-hidden="true"
           >
@@ -393,7 +457,7 @@ export default function HomePage() {
             {ARSENAL_ROWS.map((row) => (
               <div
                 key={row.area}
-                className="py-7 sm:py-9 flex flex-col md:flex-row md:items-baseline justify-between gap-3 md:gap-8"
+                className="arsenal-row overflow-hidden py-7 sm:py-9 flex flex-col md:flex-row md:items-baseline justify-between gap-3 md:gap-8"
               >
                 <h3 className="font-display text-[clamp(42px,6vw,84px)] leading-[0.9] text-[#ECECEC]">
                   {row.area}
@@ -410,30 +474,38 @@ export default function HomePage() {
       {/* STEP 5: CONTACT (FULL SPIDER RED) */}
       <section
         id="contact"
-        className="min-h-screen flex flex-col justify-between px-5 sm:px-8 md:px-12 pt-28 pb-24"
+        className="relative overflow-hidden min-h-screen flex flex-col justify-between px-5 sm:px-8 md:px-12 pt-28 pb-24"
       >
-        <div className="max-w-6xl mx-auto w-full my-auto">
+        <WebStrands />
+        <div className="relative max-w-6xl mx-auto w-full my-auto">
           <h2
             className={`font-display text-[clamp(48px,9vw,124px)] leading-[0.88] mb-10 transition-colors duration-500 ${
               isRedBg ? "text-[#050505]" : "text-[#ECECEC]"
             }`}
           >
-            Let&apos;s build something.
+            <span className="block overflow-hidden py-[0.06em] -my-[0.06em]">
+              <span className="contact-line block">Let&apos;s build</span>
+            </span>
+            <span className="block overflow-hidden py-[0.06em] -my-[0.06em]">
+              <span className="contact-line block">something.</span>
+            </span>
           </h2>
 
-          <div className="flex flex-wrap items-center gap-6">
-            <CurtainLink
-              href="/contact"
-              className="inline-flex items-center justify-center rounded-full bg-[#050505] text-[#ECECEC] font-label text-[13px] md:text-[14px] px-8 py-4 hover:bg-[#16161A] transition-colors"
-            >
-              Send a message
-            </CurtainLink>
+          <div className="contact-cta flex flex-wrap items-center gap-6">
+            <Magnetic>
+              <CurtainLink
+                href="/contact"
+                className="inline-flex items-center justify-center rounded-full bg-[#050505] text-[#ECECEC] font-label text-[13px] md:text-[14px] px-8 py-4 hover:bg-[#16161A] transition-colors"
+              >
+                Send a message
+              </CurtainLink>
+            </Magnetic>
 
             <CurtainLink
               href="/about"
               className={`font-label text-[13px] md:text-[14px] border-b pb-1 transition-colors ${
                 isRedBg
-                  ? "text-[#050505] border-[#050505]/40 hover:border-[#050505]"
+                  ? "text-[#050505] border-[#050505]/40 hover:border-[#050505] link-underline"
                   : "text-[#ECECEC] border-[#ECECEC]/40"
               }`}
             >
