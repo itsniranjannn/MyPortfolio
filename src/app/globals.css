@@ -96,7 +96,7 @@ body {
 }
 /* "dimension split": brief red/cyan offset glitch every few seconds */
 .glitch {
-  animation: glitch 4.2s steps(1) infinite;
+  animation: glitch 4.5s steps(1) infinite;
 }
 .portrait-glitch {
   animation: portrait-glitch 4.6s steps(1) infinite;
@@ -122,12 +122,11 @@ body {
   97% { filter: none; transform: none; }
 }
 @keyframes glitch {
-  0%, 79%, 100% { text-shadow: none; transform: none; }
-  80% { text-shadow: -6px 0 rgba(230, 36, 41, 0.8), 6px 0 rgba(0, 220, 255, 0.5); transform: translateX(3px) skewX(-6deg); }
-  84% { text-shadow: 6px 0 rgba(230, 36, 41, 0.8), -6px 0 rgba(0, 220, 255, 0.5); transform: translateX(-4px); clip-path: inset(10% 0 45% 0); }
-  88% { text-shadow: -4px 0 rgba(230, 36, 41, 0.8), 4px 0 rgba(0, 220, 255, 0.5); transform: translateX(2px); clip-path: inset(45% 0 8% 0); }
-  92% { text-shadow: 3px 0 rgba(230, 36, 41, 0.75), -3px 0 rgba(0, 220, 255, 0.45); transform: none; clip-path: inset(20% 0 30% 0); }
-  96% { text-shadow: none; clip-path: none; }
+  0%, 86%, 100% { text-shadow: none; transform: none; }
+  87% { text-shadow: -6px 0 rgba(230, 36, 41, 0.75), 6px 0 rgba(0, 220, 255, 0.45); transform: translateX(3px) skewX(-6deg); }
+  89% { text-shadow: 5px 0 rgba(230, 36, 41, 0.75), -5px 0 rgba(0, 220, 255, 0.45); transform: translateX(-4px); clip-path: inset(10% 0 45% 0); }
+  91% { text-shadow: -3px 0 rgba(230, 36, 41, 0.75), 3px 0 rgba(0, 220, 255, 0.45); transform: none; clip-path: inset(50% 0 5% 0); }
+  93% { text-shadow: none; clip-path: none; }
 }
 .caret {
   display: inline-block;
