@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import gsap from "gsap";
 import { SITE } from "@/data/portfolio";
 import { CurtainLink } from "./CurtainLink";
 import { usePortfolio } from "./PortfolioContext";
@@ -23,6 +24,7 @@ export function FixedChrome() {
   const { activeSection, isRedBg, loaderDone, reducedMotion } = usePortfolio();
   const [ktmTime, setKtmTime] = useState<string>("");
   const [scrollProgress, setScrollProgress] = useState<number>(0);
+  const spiderRef = React.useRef<HTMLImageElement>(null);
 
   // Kathmandu time updates every 30 seconds
   useEffect(() => {
@@ -32,6 +34,37 @@ export function FixedChrome() {
     }, 30_000);
     return () => clearInterval(id);
   }, []);
+
+  useEffect(() => {
+    const spider = spiderRef.current;
+    if (reducedMotion || !spider) return;
+
+    const rotateTo = gsap.quickTo(spider, "rotation", {
+      duration: 0.3,
+      ease: "power3.out",
+    });
+    let previousY = window.scrollY;
+    let previousTime = performance.now();
+    let resetTimer: ReturnType<typeof setTimeout> | null = null;
+    const onScroll = () => {
+      const now = performance.now();
+      const elapsed = Math.max(now - previousTime, 1);
+      const velocity = (window.scrollY - previousY) / elapsed;
+      rotateTo(gsap.utils.clamp(-5, 5, velocity * 5));
+      previousY = window.scrollY;
+      previousTime = now;
+
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => rotateTo(0), 120);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (resetTimer) clearTimeout(resetTimer);
+      gsap.killTweensOf(spider);
+    };
+  }, [reducedMotion]);
 
   // Scroll progress for the right-edge red web thread
   useEffect(() => {
@@ -169,11 +202,13 @@ export function FixedChrome() {
           }}
         >
           <img
+            ref={spiderRef}
             src="/spider-logo.png"
             alt=""
             className="absolute -bottom-[26px] -left-[13px] w-7 max-w-none h-auto select-none"
             style={{
               filter: isRedBg ? "brightness(0)" : "none",
+              transformOrigin: "50% 0%",
             }}
           />
         </div>

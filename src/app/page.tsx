@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion } from "framer-motion";
 import {
   ABOUT_STATEMENT,
   ARSENAL_ROWS,
@@ -31,7 +32,7 @@ const SECTIONS = [
 ] as const;
 
 export default function HomePage() {
-  const { setActiveSection, setBgColor, isRedBg, reducedMotion } =
+  const { setActiveSection, setBgColor, isRedBg, reducedMotion, loaderDone } =
     usePortfolio();
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -45,7 +46,17 @@ export default function HomePage() {
   const [hoveredProject, setHoveredProject] = useState<ProjectIssue | null>(
     null
   );
+  const [hoveredArsenal, setHoveredArsenal] = useState<string | null>(null);
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
+  const [cursorTilt, setCursorTilt] = useState({ rotateX: 0, rotateY: 0 });
+  const cursorVelocityTimerRef = useRef<ReturnType<typeof setTimeout> | null>(
+    null
+  );
+  const previousCursorRef = useRef<{
+    x: number;
+    y: number;
+    time: number;
+  } | null>(null);
 
   const words = ABOUT_STATEMENT.split(" ");
   const zoneProjects = PROJECTS.filter(
@@ -53,6 +64,29 @@ export default function HomePage() {
   );
   const currentZoneMeta =
     PROJECT_ZONES.find((z) => z.id === activeZone) ?? PROJECT_ZONES[0];
+
+  useEffect(() => {
+    if (!loaderDone || reducedMotion) return;
+    const roles = [
+      leftRoleRef.current?.querySelector<HTMLDivElement>(".role-entrance"),
+      rightRoleRef.current?.querySelector<HTMLDivElement>(".role-entrance"),
+    ].filter((role): role is HTMLDivElement => role instanceof HTMLDivElement);
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        roles,
+        { autoAlpha: 0, y: 16 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.8,
+          ease: "power3.out",
+          stagger: 0.16,
+          delay: 0.08,
+        }
+      );
+    }, rootRef);
+    return () => ctx.revert();
+  }, [loaderDone, reducedMotion]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -169,22 +203,66 @@ export default function HomePage() {
 
       const wordEls = aboutWordsRef.current.filter(Boolean);
       if (wordEls.length > 0) {
-        gsap.fromTo(
+        const aboutTimeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: "#about",
+            start: "top 65%",
+            end: "bottom 55%",
+            scrub: true,
+          },
+        });
+        aboutTimeline.fromTo(
           wordEls,
           { opacity: 0.16 },
           {
             opacity: 1,
             stagger: 0.08,
             ease: "none",
-            scrollTrigger: {
-              trigger: "#about",
-              start: "top 65%",
-              end: "bottom 55%",
-              scrub: true,
-            },
-          }
+          },
+          0
         );
+        const anchorWords = Array.from(
+          rootRef.current?.querySelectorAll<HTMLElement>(".about-anchor") ?? []
+        );
+        anchorWords.forEach((word) => {
+          const index = wordEls.findIndex((entry) => entry.contains(word));
+          const start = index * 0.08;
+          aboutTimeline
+            .to(word, { color: "#E62429", duration: 0.1, ease: "none" }, start)
+            .to(word, { color: "#ECECEC", duration: 0.12, ease: "none" }, start + 0.1);
+        });
       }
+
+      gsap.fromTo(
+        "#arsenal .arsenal-divider",
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: 0.8,
+          ease: "power3.out",
+          stagger: 0.14,
+          scrollTrigger: {
+            trigger: "#arsenal",
+            start: "top 70%",
+            once: true,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        "#contact .contact-signature",
+        { clipPath: "inset(0 100% 0 0)" },
+        {
+          clipPath: "inset(0 0% 0 0)",
+          duration: 1,
+          ease: "power3.inOut",
+          scrollTrigger: {
+            trigger: "#contact footer",
+            start: "top 88%",
+            once: true,
+          },
+        }
+      );
     }, rootRef);
 
     return () => ctx.revert();
@@ -207,6 +285,29 @@ export default function HomePage() {
 
   const handleWorkMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     setCursorPos({ x: e.clientX, y: e.clientY });
+    const now = performance.now();
+    const previous = previousCursorRef.current;
+    if (previous) {
+      const elapsed = Math.max(now - previous.time, 1);
+      setCursorTilt({
+        rotateX: Math.max(
+          -2,
+          Math.min(2, ((e.clientY - previous.y) / elapsed) * 1.5)
+        ),
+        rotateY: Math.max(
+          -2,
+          Math.min(2, -((e.clientX - previous.x) / elapsed) * 1.5)
+        ),
+      });
+    }
+    previousCursorRef.current = { x: e.clientX, y: e.clientY, time: now };
+    if (cursorVelocityTimerRef.current) {
+      clearTimeout(cursorVelocityTimerRef.current);
+    }
+    cursorVelocityTimerRef.current = setTimeout(() => {
+      setCursorTilt({ rotateX: 0, rotateY: 0 });
+      previousCursorRef.current = null;
+    }, 120);
   };
 
   return (
@@ -214,7 +315,7 @@ export default function HomePage() {
       {/* STEP 1: ORIGIN (HERO) */}
       <section
         id="origin"
-        className="relative min-h-screen flex flex-col justify-end pt-24 pb-0 px-4 sm:px-8 md:px-12 overflow-hidden"
+        className="relative min-h-[100dvh] flex flex-col justify-end pt-24 pb-0 px-4 sm:px-8 md:px-12 overflow-hidden"
       >
         <HeroName />
         <h1 ref={heroNameRef} className="sr-only">
@@ -236,24 +337,28 @@ export default function HomePage() {
             <p className="inline-block font-body text-[12px] sm:text-[13px] text-[#ECECEC]/80 tracking-wide border-l-2 border-[#E62429] pl-2.5 mb-4">
               अभयं सत्त्वसंशुद्धिः।
             </p>
-            <h2 className="font-label text-[12px] sm:text-[13px] md:text-[14px] text-[#ECECEC] mb-2">
-              {HERO_ROLES.left.title}
-            </h2>
-            <p className="font-body text-[15px] sm:text-[17px] text-[#8B8B92]">
-              {HERO_ROLES.left.description}
-            </p>
+            <div className="role-entrance">
+              <h2 className="font-label text-[12px] sm:text-[13px] md:text-[14px] text-[#ECECEC] mb-2">
+                {HERO_ROLES.left.title}
+              </h2>
+              <p className="font-body text-[15px] sm:text-[17px] text-[#8B8B92]">
+                {HERO_ROLES.left.description}
+              </p>
+            </div>
           </div>
 
           <div
             ref={rightRoleRef}
             className="order-3 min-[860px]:order-3 max-w-[36ch] min-[860px]:ml-auto min-[860px]:text-right min-[860px]:self-center min-[860px]:pb-16 pb-20 will-change-transform"
           >
-            <h2 className="font-label text-[12px] sm:text-[13px] md:text-[14px] text-[#ECECEC] mb-2">
-              {HERO_ROLES.right.title}
-            </h2>
-            <p className="font-body text-[15px] sm:text-[17px] text-[#8B8B92]">
-              {HERO_ROLES.right.description}
-            </p>
+            <div className="role-entrance">
+              <h2 className="font-label text-[12px] sm:text-[13px] md:text-[14px] text-[#ECECEC] mb-2">
+                {HERO_ROLES.right.title}
+              </h2>
+              <p className="font-body text-[15px] sm:text-[17px] text-[#8B8B92]">
+                {HERO_ROLES.right.description}
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -277,9 +382,21 @@ export default function HomePage() {
                 ref={(el) => {
                   if (el) aboutWordsRef.current[i] = el;
                 }}
-                className="inline-block mr-[0.26em] opacity-15"
+                className="about-word inline-block mr-[0.26em] opacity-15"
               >
-                {word}
+                {word.replace(/[^a-z]/gi, "").toLowerCase() === "daily" ||
+                word.replace(/[^a-z]/gi, "").toLowerCase() === "clean" ? (
+                  <span className="about-anchor text-[#ECECEC]">{word}</span>
+                ) : word.startsWith("Kathmandu—") ? (
+                  <>
+                    <span className="about-anchor text-[#ECECEC]">
+                      Kathmandu
+                    </span>
+                    {word.slice("Kathmandu".length)}
+                  </>
+                ) : (
+                  word
+                )}
               </span>
             ))}
           </p>
@@ -290,7 +407,14 @@ export default function HomePage() {
       <section
         id="work"
         onMouseMove={handleWorkMouseMove}
-        onMouseLeave={() => setHoveredProject(null)}
+        onMouseLeave={() => {
+          setHoveredProject(null);
+          setCursorTilt({ rotateX: 0, rotateY: 0 });
+          previousCursorRef.current = null;
+          if (cursorVelocityTimerRef.current) {
+            clearTimeout(cursorVelocityTimerRef.current);
+          }
+        }}
         className="min-h-screen flex flex-col justify-center px-5 sm:px-8 md:px-12 py-28 relative"
       >
         <div className="max-w-6xl mx-auto w-full">
@@ -333,13 +457,27 @@ export default function HomePage() {
                       setActiveZone(z.id);
                       setHoveredProject(null);
                     }}
-                    className={`font-label text-[11px] sm:text-[12px] px-3.5 py-2 transition-colors cursor-pointer ${
+                    className={`relative isolate font-label text-[11px] sm:text-[12px] px-3.5 py-2 transition-colors cursor-pointer ${
                       active
-                        ? "bg-[#E62429] text-[#050505]"
-                        : "bg-transparent text-[#8B8B92] hairline-all hover:text-[#ECECEC]"
+                        ? "text-[#050505]"
+                        : "text-[#8B8B92] hairline-all hover:text-[#ECECEC]"
                     }`}
                   >
-                    {z.code} · {z.shortLabel} ({count})
+                    {active && (
+                      <motion.span
+                        layoutId="active-zone-pill"
+                        aria-hidden="true"
+                        className="absolute inset-0 -z-10 bg-[#E62429]"
+                        transition={
+                          reducedMotion
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 360, damping: 32 }
+                        }
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {z.code} · {z.shortLabel} ({count})
+                    </span>
                   </button>
                 );
               })}
@@ -412,16 +550,26 @@ export default function HomePage() {
 
         {/* Cursor-following preview card with real repo screenshot */}
         {hoveredProject && (
-          <div
-            className="hidden md:block fixed z-50 pointer-events-none w-80 bg-[#16161A] text-[#ECECEC] p-4 hairline-all shadow-2xl"
-            style={{
-              left: `${cursorPos.x + 22}px`,
-              top: `${cursorPos.y + 22}px`,
-              // 3D tilt that leans with the cursor's position on screen
-              transform: reducedMotion
-                ? undefined
-                : `perspective(700px) rotateY(${(cursorPos.x / (typeof window !== "undefined" ? window.innerWidth : 1) - 0.5) * -24}deg) rotateX(${(cursorPos.y / (typeof window !== "undefined" ? window.innerHeight : 1) - 0.5) * 16}deg)`,
+          <motion.div
+            className="hidden md:block fixed top-0 left-0 z-50 pointer-events-none w-80 bg-[#16161A] text-[#ECECEC] p-4 hairline-all shadow-2xl"
+            initial={false}
+            animate={{
+              x: cursorPos.x + 22,
+              y: cursorPos.y + 22,
+              rotateY: reducedMotion ? 0 : cursorTilt.rotateY,
+              rotateX: reducedMotion ? 0 : cursorTilt.rotateX,
             }}
+            transition={
+              reducedMotion
+                ? { duration: 0 }
+                : {
+                    x: { type: "spring", stiffness: 260, damping: 24 },
+                    y: { type: "spring", stiffness: 260, damping: 24 },
+                    rotateX: { type: "spring", stiffness: 180, damping: 32 },
+                    rotateY: { type: "spring", stiffness: 180, damping: 32 },
+                  }
+            }
+            style={{ transformStyle: "preserve-3d" }}
             aria-hidden="true"
           >
             <span className="absolute -top-1.5 -right-1.5 h-3 w-3 rounded-full bg-[#E62429]" />
@@ -451,14 +599,14 @@ export default function HomePage() {
             <div className="font-label text-[10px] text-[#8B8B92]">
               {hoveredProject.stack.slice(0, 4).join(" · ")}
             </div>
-          </div>
+          </motion.div>
         )}
       </section>
 
       {/* STEP 4: ARSENAL (GRAPHITE) */}
       <section
         id="arsenal"
-        className="min-h-screen flex flex-col justify-center px-5 sm:px-8 md:px-12 py-28"
+        className="min-h-[100dvh] flex flex-col justify-center px-5 sm:px-8 md:px-12 py-28"
       >
         <div className="max-w-6xl mx-auto w-full">
           <div className="pb-4 hairline-b flex flex-wrap items-baseline justify-between gap-2">
@@ -470,18 +618,42 @@ export default function HomePage() {
             </span>
           </div>
 
-          <div className="divide-y divide-[rgba(236,236,236,0.14)]">
+          <div>
             {ARSENAL_ROWS.map((row) => (
               <div
                 key={row.area}
-                className="arsenal-row overflow-hidden py-7 sm:py-9 flex flex-col md:flex-row md:items-baseline justify-between gap-3 md:gap-8"
+                onMouseEnter={() => setHoveredArsenal(row.area)}
+                onMouseLeave={() => setHoveredArsenal(null)}
+                className={`arsenal-row overflow-hidden transition-opacity duration-300 ${
+                  hoveredArsenal && hoveredArsenal !== row.area
+                    ? "opacity-[0.35]"
+                    : "opacity-100"
+                }`}
               >
-                <h3 className="font-display text-[clamp(42px,6vw,84px)] leading-[0.9] text-[#ECECEC]">
-                  {row.area}
-                </h3>
-                <p className="font-label text-[13px] md:text-[14px] text-[#8B8B92] md:text-right">
-                  {row.items}
-                </p>
+                <div className="py-7 sm:py-9 flex flex-col md:flex-row md:items-baseline justify-between gap-3 md:gap-8">
+                  <h3
+                    className={`font-display text-[clamp(42px,6vw,84px)] leading-[0.9] transition-colors duration-300 ${
+                      hoveredArsenal === row.area
+                        ? "text-[#E62429]"
+                        : "text-[#ECECEC]"
+                    }`}
+                  >
+                    {row.area}
+                  </h3>
+                  <p
+                    className={`font-label text-[13px] md:text-[14px] md:text-right transition-colors duration-300 ${
+                      hoveredArsenal === row.area
+                        ? "text-[#ECECEC]"
+                        : "text-[#8B8B92]"
+                    }`}
+                  >
+                    {row.items}
+                  </p>
+                </div>
+                <div
+                  className="arsenal-divider h-px w-full origin-left bg-[rgba(236,236,236,0.14)]"
+                  aria-hidden="true"
+                />
               </div>
             ))}
           </div>
@@ -491,7 +663,7 @@ export default function HomePage() {
       {/* STEP 5: CONTACT (FULL SPIDER RED) */}
       <section
         id="contact"
-        className="relative overflow-hidden min-h-screen flex flex-col justify-between px-5 sm:px-8 md:px-12 pt-28 pb-24"
+        className="relative overflow-hidden min-h-[100dvh] flex flex-col justify-between px-5 sm:px-8 md:px-12 pt-28 pb-24"
       >
         <WebStrands />
         <div className="relative max-w-6xl mx-auto w-full my-auto">
@@ -569,14 +741,16 @@ export default function HomePage() {
             <span>
               © {SITE.copyrightYear} {SITE.shortName}
             </span>
-            <img
-              src="/signature.png"
-              alt="Niranjan Katwal signature"
-              className="h-11 w-auto select-none pointer-events-none"
-              style={{
-                filter: isRedBg ? "brightness(0)" : "none",
-              }}
-            />
+            <span className="overflow-hidden inline-flex">
+              <img
+                src="/signature.png"
+                alt="Niranjan Katwal signature"
+                className="contact-signature h-11 w-auto select-none pointer-events-none"
+                style={{
+                  filter: isRedBg ? "brightness(0)" : "none",
+                }}
+              />
+            </span>
           </div>
         </footer>
       </section>

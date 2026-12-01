@@ -53,7 +53,13 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
         return;
       }
       try {
-        if (sessionStorage.getItem("nk_loader_seen") === "1") {
+        const navEntry = performance.getEntriesByType("navigation")[0] as
+          | PerformanceNavigationTiming
+          | undefined;
+        const isReload = navEntry?.type === "reload";
+        const isHardRefresh = isReload && navEntry.transferSize > 0;
+
+        if (!isHardRefresh && sessionStorage.getItem("nk_loader_seen") === "1") {
           setLoaderDone(true);
         } else {
           sessionStorage.setItem("nk_loader_seen", "1");
