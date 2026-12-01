@@ -58,7 +58,9 @@ export function MaskPortrait({ compact = false }: { compact?: boolean }) {
         <img
           src="/portrait.png"
           alt="Niranjan Katwal"
-          className="w-full h-full object-contain object-bottom block pointer-events-none"
+          className={`w-full h-full object-contain object-bottom block pointer-events-none ${
+            reducedMotion ? "" : "portrait-glitch"
+          }`}
         />
 
         {/* Spotlight Reveal Layer: Shows small circular section of Spider-Man under cursor */}

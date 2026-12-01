@@ -98,6 +98,25 @@ body {
 .glitch {
   animation: glitch 4.5s steps(1) infinite;
 }
+.portrait-glitch {
+  animation: portrait-glitch 5s steps(1) infinite;
+}
+@keyframes portrait-glitch {
+  0%, 88%, 100% { filter: none; transform: none; }
+  89% {
+    filter: drop-shadow(-6px 0 rgba(230, 36, 41, 0.8)) drop-shadow(6px 0 rgba(0, 220, 255, 0.55));
+    transform: translateX(3px) skewX(-3deg);
+  }
+  91% {
+    filter: drop-shadow(5px 0 rgba(230, 36, 41, 0.8)) drop-shadow(-5px 0 rgba(0, 220, 255, 0.55));
+    transform: translateX(-3px);
+  }
+  93% {
+    filter: drop-shadow(-3px 0 rgba(230, 36, 41, 0.75)) drop-shadow(3px 0 rgba(0, 220, 255, 0.45));
+    transform: none;
+  }
+  95% { filter: none; transform: none; }
+}
 @keyframes glitch {
   0%, 86%, 100% { text-shadow: none; transform: none; }
   87% { text-shadow: -6px 0 rgba(230, 36, 41, 0.75), 6px 0 rgba(0, 220, 255, 0.45); transform: translateX(3px) skewX(-6deg); }
@@ -144,7 +163,7 @@ body {
 main, footer { position: relative; z-index: 2; }
 
 @media (prefers-reduced-motion: reduce) {
-  .glitch, .caret, .wl-pulse { animation: none !important; }
+  .glitch, .portrait-glitch, .caret, .wl-pulse { animation: none !important; }
 }
 
 /* ---- 404 ---- */
